@@ -76,9 +76,9 @@ body.calme #sonGeneral.visible { opacity:.9 !important; pointer-events:auto !imp
 .cell .bloc { position:relative; overflow:hidden; cursor:pointer; }
 .cell .bloc img { cursor:pointer; }
 /* 12 nov. 2026 : blister + fille/garçon déplacés sous Shore Stories (même order -4, placé après elle dans le HTML) */
-.grid .cell.mosaique-bas { order:-4; grid-column:1 / -1; aspect-ratio:auto; background:transparent; display:grid; grid-template-columns:1fr 1fr; gap:36px 6px; }   /* entre le blister et le duo : le même espace qu'entre les lignes de la page */
-.mosaique-bas .m-blister { grid-column:1 / -1; aspect-ratio:1774/1014; }
-.mosaique-bas .m-fille, .mosaique-bas .m-garcon { aspect-ratio:4/5; }
+.grid .cell.mosaique-bas { order:-4; grid-column:1 / -1; aspect-ratio:auto; background:transparent; display:grid; grid-template-columns:1.75fr .628fr .691fr; gap:6px; }   /* 28 nov. 2026 : blister, fille et garçon sur une seule ligne, à la même hauteur (avant : blister en grand, puis le duo dessous) */   /* entre le blister et le duo : le même espace qu'entre les lignes de la page */
+.mosaique-bas .m-blister { aspect-ratio:1774/1014; }
+.mosaique-bas .m-fille { aspect-ratio:842/1341; } .mosaique-bas .m-garcon { aspect-ratio:927/1341; }
 .mosaique-haut .m-couple, .mosaique-haut .m-clown { aspect-ratio:1344/1111; }
 .mosaique-haut .m-blister { grid-column:1 / -1; aspect-ratio:1774/1014; }
 .mosaique-haut .m-fille, .mosaique-haut .m-garcon { aspect-ratio:4/5; }
@@ -152,7 +152,8 @@ body.calme #sonGeneral.visible { opacity:.9 !important; pointer-events:auto !imp
 .grid .cell:nth-child(2) { display:none; }   /* la vidéo du visage est retirée : Mirror prend sa place */
 .grid .cell:nth-child(1) { order:-6; }
 .grid .cell:nth-child(5) { order:-4; grid-column:1 / -1; aspect-ratio:16/9; }   /* Shore Stories seule sur sa ligne */
-.grid .cell:nth-child(6) { order:-3; grid-column:span 2; aspect-ratio:16/9; }
+.grid .cell:nth-child(6) { order:-3; grid-column:span 2; aspect-ratio:16/9; background:#0a0a0a; }
+.grid .cell:nth-child(6) img { object-fit:contain !important; }   /* 28 nov. 2026 : Désir (image carrée) entière, sur fond noir, au lieu d'être coupée en 16:9 */
 .grid .cell:nth-child(4) { order:-2; grid-column:span 2; aspect-ratio:16/9; }
 .grid .cell:nth-child(3) { order:-10; }   /* Mirror tout en haut (ligne 1), avant le teasing Faces */
 /* Ligne 6 : la série Fragment est partie plus bas, il reste deux cases (1 colonne + 3 colonnes) */
@@ -163,7 +164,8 @@ body.calme #sonGeneral.visible { opacity:.9 !important; pointer-events:auto !imp
 .grid .cell:nth-child(36) { display:none; }
 .grid .cell:nth-child(37) { grid-column:span 2; aspect-ratio:16/9; }
 /* 9 nov. 2026 : Sans titre VIII (image27, la mêlée contre le mur) retirée ; la dernière image passe en pleine largeur pour ne pas laisser de trou */
-.grid .cell:nth-child(35) { display:none; }
+.grid .cell:nth-child(35) { grid-column:span 1; aspect-ratio:8/9; }   /* 28 nov. 2026 : le baiser aux couronnes (avant : case masquée, d'où un blanc) */
+.grid .cell:nth-child(35) img { object-position:center 25%; }
 .grid .cell:nth-child(38) { grid-column:1 / -1; aspect-ratio:16/9; }
 /* Ordinateur : les vidéos pleine largeur ne dépassent pas 80 % de la hauteur de l'écran (elles restent en 16:9, centrées),
    pour que le haut de la ligne suivante se voie en bas de l'écran ; écarts plus grands en haut, normaux à partir de la ligne 6 */
@@ -505,7 +507,7 @@ const CONFIG = [
   {type:'image', t:'Sans titre VI',     s:'Image IA · 2025'},
   {type:'image', t:'Sans titre VII',    s:'Image IA · 2025'},
   // Ligne 13 : 16/9 + 16/9
-  {type:'image', t:'Sans titre VIII',   s:'Image IA · 2025'},
+  {type:'image', t:'Sans titre VIII',   s:'Image IA · 2026', src:'../images/ia_baiser.jpg'},   // 28 nov. 2026 : le baiser aux couronnes comble le blanc à côté des tulipes (image27 n'existait plus)
   {type:'image', t:'Sans titre IX',     s:'Image IA · 2025'},
   // Ligne 14 : carré + carré
   {type:'image', t:'Sans titre X',      s:'Image IA · 2025'},
