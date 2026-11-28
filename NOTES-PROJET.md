@@ -427,3 +427,4 @@ Sources hors dépôt, toutes dans `~/Desktop/FACES/` : `11111` (+ `_PL1`), `2222
 - 28 nov. 2026 : page IA, salon aux polaroïds retiré ; Désir (carrée) à côté du Pantone sur ordinateur, en grand carré sur mobile ; split screen pleine largeur.
 - 28 nov. 2026 : page IA, série aux masques en un bloc en bas (Spectre, masque tulipes, masque tulle, Désir) ; Pantone à la place du masque aux tulipes ; ligne Pantone/Désir masquée.
 - 28 nov. 2026 : page IA, Pantone à la place du visage rouge (Nuit blanche), qui descend à côté du baiser.
+- 28 nov. 2026 : page IA, bloc série aux masques remonté sous Shore Stories, sur deux rangées (Spectre + Désir, puis les deux masques).

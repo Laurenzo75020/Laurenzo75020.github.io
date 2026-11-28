@@ -363,12 +363,13 @@ footer span { font-family:'Barlow',sans-serif; font-size:.6rem; letter-spacing:.
 .reveal.on { opacity:1; }
 /* 28 nov. 2026 : bloc de la série aux masques (Spectre, deux masques, Désir), sans recadrage ; le salon aux polaroïds et la ligne Pantone sont retirés */
 .grid .cell.cache-serie, .grid .cell.ajout-l4 { display:none !important; }
-.grid .cell.serie-masques { grid-column:1 / -1; aspect-ratio:3.69/1; background:transparent; display:grid; grid-template-columns:1.792fr .896fr 1fr; grid-template-rows:1fr 1fr; gap:6px; }
+/* sur deux rangées : Spectre + Désir, puis les deux masques côte à côte (colonnes 1,395 / 0,395 / 1 pour que tout tombe juste) */
+.grid .cell.serie-masques { order:-4; grid-column:1 / -1; aspect-ratio:auto; background:transparent; display:grid; grid-template-columns:1.395fr .395fr 1fr; gap:6px; }
 .serie-masques > :not(.bloc) { display:none; }
-.serie-masques .sm-spectre { grid-column:1; grid-row:1 / 3; }
-.serie-masques .sm-m1 { grid-column:2; grid-row:1; }
-.serie-masques .sm-m2 { grid-column:2; grid-row:2; }
-.serie-masques .sm-desir { grid-column:3; grid-row:1 / 3; }
+.serie-masques .sm-spectre { grid-column:1 / 3; grid-row:1; aspect-ratio:1376/768; }
+.serie-masques .sm-desir { grid-column:3; grid-row:1; aspect-ratio:1/1; }
+.serie-masques .sm-m1 { grid-column:1; grid-row:2; aspect-ratio:1376/768; }
+.serie-masques .sm-m2 { grid-column:2 / 4; grid-row:2; aspect-ratio:1376/768; }
 .grid .cell.serie-masques:hover img { transform:none; }
 @media (max-width:768px){
   .grid .cell.serie-masques { grid-column:1 / -1 !important; aspect-ratio:auto !important; background:transparent !important; grid-template-columns:.896fr 1fr; grid-template-rows:auto auto auto; gap:4px; }
@@ -548,9 +549,9 @@ const CONFIG = [
   {type:'trio', t:'Sans titre XIV', s:'Images IA · 2026', horsCompte:true, cls:'ajout-l5', images:[['../images/ia_trio_appareil.jpg',1244,768],['../images/ia_gelules_hanche.jpg',1774,1014]]},   // ligne 6 : appareil photo + gélules sur la hanche (9 nov. 2026)
   {type:'mosaique', t:'Sans titre XII', s:'Images IA · 2026', horsCompte:true, cls:'quatuor-mobile', blocs:[['../images/ia_trio_appareil.jpg','q'],['../images/ia_gelules_hanche.jpg','q']]},   // mobile seulement : les quatre images en carré, Désir à droite
   {type:'vimeo', t:'Mirror',            s:'Film IA · 2025', vimeoId:'1189011702', duree:'1:03', preview:'../images/mirror.mov?v=4', hero:true, top:true, sound:true, cls:'ligne-un'},   // 18 nov. 2026 : Mirror et Sans titre XVI intervertis (Mirror en première ligne)
-  {type:'mosaique', t:'Sans titre XIII', s:'Images IA · 2026', horsCompte:true, cls:'mosaique-bas', blocs:[['../images/ia_blister_corps.jpg','m-blister'],['../images/ia_dos_fille.jpg?v=2','m-fille'],['../images/ia_dos_garcon.jpg?v=2','m-garcon']]},   // 12 nov. 2026 : blister + fille/garçon, sous Shore Stories
-  // 28 nov. 2026 : la série aux masques en un seul bloc, chaque image dans son format : Spectre en grand, les deux masques superposés, Désir en carré
+  // 28 nov. 2026 : la série aux masques en un seul bloc, remontée sous Shore Stories (avant le blister), chaque image dans son format : Spectre en grand, les deux masques superposés, Désir en carré
   {type:'mosaique', t:'Spectre', s:'Images IA · 2025', horsCompte:true, cls:'serie-masques', blocs:[['../images/image17.jpg','sm-spectre'],['../images/image29.jpg','sm-m1'],['../images/image30.jpg','sm-m2'],['../images/image4.jpg','sm-desir']]},
+  {type:'mosaique', t:'Sans titre XIII', s:'Images IA · 2026', horsCompte:true, cls:'mosaique-bas', blocs:[['../images/ia_blister_corps.jpg','m-blister'],['../images/ia_dos_fille.jpg?v=2','m-fille'],['../images/ia_dos_garcon.jpg?v=2','m-garcon']]},   // 12 nov. 2026 : blister + fille/garçon, sous Shore Stories
 ];
 // ============================================================
 
