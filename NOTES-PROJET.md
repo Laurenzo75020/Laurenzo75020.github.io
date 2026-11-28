@@ -425,3 +425,4 @@ Sources hors dépôt, toutes dans `~/Desktop/FACES/` : `11111` (+ `_PL1`), `2222
 - 28 nov. 2026 : baiser aux couronnes retiré de Macro, placé sur la page IA (case 35, à côté des tulipes) ; Désir entière sur fond noir ; blister + fille + garçon sur une seule ligne.
 - 28 nov. 2026 : Macro IA, retirées : fleur 31, silhouette voilée 42, voile blanc 45 (fichiers gardés). Bas de page (bloc 52-55 et dernière ligne) : NE JAMAIS CHANGER.
 - 28 nov. 2026 : page IA, salon aux polaroïds retiré ; Désir (carrée) à côté du Pantone sur ordinateur, en grand carré sur mobile ; split screen pleine largeur.
+- 28 nov. 2026 : page IA, série aux masques en un bloc en bas (Spectre, masque tulipes, masque tulle, Désir) ; Pantone à la place du masque aux tulipes ; ligne Pantone/Désir masquée.
