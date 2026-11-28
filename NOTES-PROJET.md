@@ -428,3 +428,4 @@ Sources hors dépôt, toutes dans `~/Desktop/FACES/` : `11111` (+ `_PL1`), `2222
 - 28 nov. 2026 : page IA, série aux masques en un bloc en bas (Spectre, masque tulipes, masque tulle, Désir) ; Pantone à la place du masque aux tulipes ; ligne Pantone/Désir masquée.
 - 28 nov. 2026 : page IA, Pantone à la place du visage rouge (Nuit blanche), qui descend à côté du baiser.
 - 28 nov. 2026 : page IA, bloc série aux masques remonté sous Shore Stories, sur deux rangées (Spectre + Désir, puis les deux masques).
+- 28 nov. 2026 : page IA, L'Absence ajoutée au bloc série aux masques (Spectre + Désir / L'Absence + 2 masques) ; visage rouge en pleine largeur en bas.
