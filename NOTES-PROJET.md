@@ -431,3 +431,4 @@ Sources hors dépôt, toutes dans `~/Desktop/FACES/` : `11111` (+ `_PL1`), `2222
 - 28 nov. 2026 : page IA, L'Absence ajoutée au bloc série aux masques (Spectre + Désir / L'Absence + 2 masques) ; visage rouge en pleine largeur en bas.
 - 28 nov. 2026 : page IA, les deux sculptures de la série Fragment passent à droite du clip Air, sur la même ligne (Air dans son format, à gauche) ; la case de la série est masquée.
 - 28 nov. 2026 : page IA, le visage rouge (carré) comble la dernière ligne sur ordinateur et sur téléphone.
+- 28 nov. 2026 : page IA, clip Air en grand à gauche (environ deux tiers), les deux sculptures l'une sur l'autre à droite, en carré.
