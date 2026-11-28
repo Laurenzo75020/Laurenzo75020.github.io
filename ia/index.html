@@ -376,14 +376,14 @@ footer span { font-family:'Barlow',sans-serif; font-size:.6rem; letter-spacing:.
 .grid .cell.serie-masques:hover img { transform:none; }
 /* 28 nov. 2026 : clip Air à gauche, dans son format, et les deux sculptures de la série Fragment à droite, à la même hauteur */
 .grid .cell.cell-air.avec-cote { width:100% !important; aspect-ratio:auto !important; display:grid; grid-template-columns:1.237fr 1fr 1fr; gap:6px; background:transparent !important; overflow:visible; }
-.cell-air.avec-cote .vimeo-wrap { position:relative !important; inset:auto !important; aspect-ratio:668/540; height:auto; }
+.cell-air.avec-cote .vimeo-wrap { position:relative !important; inset:auto !important; aspect-ratio:668/540; height:auto !important; grid-column:1; grid-row:1; }
 .cell-air.avec-cote .bloc.cote { position:relative; aspect-ratio:1/1; overflow:hidden; cursor:pointer; }
 .cell-air.avec-cote .voir-film { left:0 !important; }
 @media (max-width:768px){
   .grid .cell.cell-air.avec-cote { grid-template-columns:1fr 1fr; row-gap:6px; }
   .cell-air.avec-cote .vimeo-wrap { grid-column:1 / -1; }
 }
-@media (min-width:769px){ .grid .cell:nth-child(37) { grid-column:1 / -1 !important; aspect-ratio:16/9 !important; } }   /* 28 nov. 2026 : le visage rouge, seul en bas, en pleine largeur (pas de blanc) */
+@media (min-width:769px){ .grid .cell:nth-child(37) { grid-column:span 1 !important; aspect-ratio:8/9 !important; } }   /* 28 nov. 2026 (bis) : le visage rouge (carré) comble la dernière ligne, à côté du baiser */   /* 28 nov. 2026 : le visage rouge, seul en bas, en pleine largeur (pas de blanc) */
 @media (max-width:768px){
   .grid .cell.serie-masques { grid-column:1 / -1 !important; aspect-ratio:auto !important; background:transparent !important; grid-template-columns:.896fr 1fr; grid-template-rows:auto auto auto; gap:4px; }
   .serie-masques .sm-spectre { grid-column:1 / -1; grid-row:1; aspect-ratio:1376/768; }
