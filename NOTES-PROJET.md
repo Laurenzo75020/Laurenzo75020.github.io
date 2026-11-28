@@ -423,3 +423,4 @@ Sources hors dépôt, toutes dans `~/Desktop/FACES/` : `11111` (+ `_PL1`), `2222
 - 26 nov. 2026 : Macro IA, ajout du baiser aux couronnes (macro_56) à droite de la ligne 01 + vidéo 03.
 - 26 nov. 2026 : Macro IA, baiser (56) agrandi : en grand à gauche, 01 et vidéo 03 superposées.
 - 28 nov. 2026 : baiser aux couronnes retiré de Macro, placé sur la page IA (case 35, à côté des tulipes) ; Désir entière sur fond noir ; blister + fille + garçon sur une seule ligne.
+- 28 nov. 2026 : Macro IA, retirées : fleur 31, silhouette voilée 42, voile blanc 45 (fichiers gardés). Bas de page (bloc 52-55 et dernière ligne) : NE JAMAIS CHANGER.
