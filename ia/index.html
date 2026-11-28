@@ -215,11 +215,11 @@ html, body { overflow-x: hidden; max-width: 100%; }
   .cell.cell-hero { grid-column:1 / -1 !important; aspect-ratio:16/9 !important; background:#0a0a0a !important; }
 
   .grid .cell:nth-child(3) { grid-column:span 3 !important; aspect-ratio:16/9 !important; }
-  .grid .cell:nth-child(37) { grid-column:span 3 !important; aspect-ratio:16/9 !important; }
+  .grid .cell:nth-child(37) { grid-column:span 2 !important; aspect-ratio:16/9 !important; }   /* 28 nov. 2026 : à côté du baiser (avant : span 3) */
   /* dans une ligne qui mêle une case large (16:9) et une case carrée, la carrée prend la même hauteur : bords alignés */
   .grid .cell { align-self:stretch; width:100%; }
   /* pas de case blanche : ces deux cases complètent leur ligne */
-  .grid .cell:nth-child(35) { grid-column:span 2 !important; aspect-ratio:16/9 !important; }
+  .grid .cell:nth-child(35) { grid-column:span 1 !important; aspect-ratio:auto !important; }   /* 28 nov. 2026 : le baiser, une colonne, à la hauteur des tulipes */
   /* les vidéos sont toujours en 16:9 : Human Bomb et L'Oréal ne sont plus en case carrée ; L'Oréal, seule sur sa ligne, est 4 lignes sous le clip Air */
   .grid .cell:nth-child(20) { grid-column:span 2 !important; aspect-ratio:16/9 !important; }
   .grid .cell:nth-child(25) { grid-column:span 2 !important; aspect-ratio:16/9 !important; }
