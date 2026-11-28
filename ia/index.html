@@ -374,6 +374,15 @@ footer span { font-family:'Barlow',sans-serif; font-size:.6rem; letter-spacing:.
 .serie-masques .sm-m1 { grid-column:3; grid-row:2; }
 .serie-masques .sm-m2 { grid-column:3; grid-row:3; }
 .grid .cell.serie-masques:hover img { transform:none; }
+/* 28 nov. 2026 : clip Air à gauche, dans son format, et les deux sculptures de la série Fragment à droite, à la même hauteur */
+.grid .cell.cell-air.avec-cote { width:100% !important; aspect-ratio:auto !important; display:grid; grid-template-columns:1.237fr 1fr 1fr; gap:6px; background:transparent !important; overflow:visible; }
+.cell-air.avec-cote .vimeo-wrap { position:relative !important; inset:auto !important; aspect-ratio:668/540; height:auto; }
+.cell-air.avec-cote .bloc.cote { position:relative; aspect-ratio:1/1; overflow:hidden; cursor:pointer; }
+.cell-air.avec-cote .voir-film { left:0 !important; }
+@media (max-width:768px){
+  .grid .cell.cell-air.avec-cote { grid-template-columns:1fr 1fr; row-gap:6px; }
+  .cell-air.avec-cote .vimeo-wrap { grid-column:1 / -1; }
+}
 @media (min-width:769px){ .grid .cell:nth-child(37) { grid-column:1 / -1 !important; aspect-ratio:16/9 !important; } }   /* 28 nov. 2026 : le visage rouge, seul en bas, en pleine largeur (pas de blanc) */
 @media (max-width:768px){
   .grid .cell.serie-masques { grid-column:1 / -1 !important; aspect-ratio:auto !important; background:transparent !important; grid-template-columns:.896fr 1fr; grid-template-rows:auto auto auto; gap:4px; }
@@ -510,14 +519,15 @@ const CONFIG = [
   {type:'hidden', t:'Corps',            s:'Image IA · 2024'},   // image10.jpg (deux femmes aux fleurs, gants bleu et rouge), retirée le 5 novembre 2026 à sa demande ; 'hidden' garde la numérotation
   {type:'image', t:'Sans titre XV',     s:'Image IA · 2026', src:'../images/ia_polaroid2.jpg', cls:'pos-polaroid'},   // 9 nov. 2026 : le polaroïd remplace Latence (image11 n'est plus affichée)
   {type:'vimeo', t:'Moon',              s:'Film IA · 2025', vimeoId:'1189011734', preview:'../images/USA.mov?v=2', noLink:true},
-  {type:'vimeo', t:'Air',               s:'Film · 2018', cls:'cell-air', vimeoId:'248891650', duree:'5:45', preview:'../images/Air_previz.mov?v=3', sound:true, natif:[676,540,668]},   // natif : largeur, hauteur du fichier, largeur utile (8 colonnes noires à droite)
+  {type:'vimeo', t:'Air',               s:'Film · 2018', cls:'cell-air', vimeoId:'248891650', duree:'5:45', preview:'../images/Air_previz.mov?v=3', sound:true, natif:[676,540,668], cote:['../images/__SERIEs/serie2/serie2-1.jpg','../images/__SERIEs/serie2/serie2-2.jpg']},   // 28 nov. 2026 : les deux sculptures de la série Fragment à droite du clip Air, sur la même ligne
+  //   // natif : largeur, hauteur du fichier, largeur utile (8 colonnes noires à droite)
   // Ligne 7 : L'Oréal 16/9 + Human Bomb 16/9
   {type:'image', t:'Spectre',           s:'Image IA · 2025', src:'../images/image17.jpg', horsCompte:true, cls:'cache-serie'},   // déplacée ici pour éloigner L'Oréal du clip Air
   {type:'vimeo', t:'Human Bomb',        s:'Film IA · 2025', vimeoId:'1190055967', preview:'../images/HB.mov?v=2', noLink:true, noIso:true},
   // Ligne 8 : 4 carrés
   {type:'image', t:'Regard',            s:'Image IA · 2025'},
   // Série Fragment, à la place de l'image Sans titre III (image13.jpg, retirée) ; skipImage garde la numérotation des images suivantes
-  {type:'series', t:'Fragment', s:'Série · 2024', images: ['../images/__SERIEs/serie2/serie2-1.jpg','../images/__SERIEs/serie2/serie2-2.jpg'], skipImage:true},
+  {type:'series', t:'Fragment', s:'Série · 2024', images: ['../images/__SERIEs/serie2/serie2-1.jpg','../images/__SERIEs/serie2/serie2-2.jpg'], skipImage:true, cls:'cache-serie'},   // 28 nov. 2026 : masquée, les deux images sont à droite du clip Air
   {type:'image', t:'Silence',           s:'Image IA · 2025'},
   {type:'image', t:"L'Autre",           s:'Image IA · 2025'},
   // Ligne 9 : carré + 16/9 + carré
@@ -1005,6 +1015,14 @@ CONFIG.forEach((item,i)=>{
           cell._bordGauche=(1-(9/16)*(lu/hf))/2;          // part de blanc à gauche, pour aligner la mention sous l'image
         } else
         wrap.appendChild(vid);
+        if(item.cote){
+          // images à droite de la vidéo, sur la même ligne (placées par le CSS .avec-cote)
+          cell.classList.add('avec-cote'); cell._lbSrcs=item.cote;
+          item.cote.forEach(src=>{ const bloc=document.createElement('div'); bloc.className='bloc cote';
+            const im=document.createElement('img'); im.src=src; im.alt=item.t; im.loading='lazy';
+            im.addEventListener('click',e=>{ e.stopPropagation(); openLb(src, item.cote); });
+            bloc.appendChild(im); cell.appendChild(bloc); });
+        }
         if(item.sound) avecSon(vid, wrap, false);        // le clic sur la case ouvre toujours le film ; le bouton gère le son
         if(!item.noLink && item.duree){ enApercu(vid, item.vimeoId, item.imageFixe); if(!item.sound) apercuObs.observe(vid); }
         if(!item.noLink && item.duree){
