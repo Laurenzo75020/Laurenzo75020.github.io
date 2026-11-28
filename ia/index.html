@@ -183,6 +183,9 @@ body.calme #sonGeneral.visible { opacity:.9 !important; pointer-events:auto !imp
   .grid .cell:nth-child(25), .grid .cell:nth-child(27) { grid-column:span 2; aspect-ratio:16/9; }
   /* ligne 4 : la structure à gauche, le montage split screen à droite ; à partir d'ici, grille et alignement habituels */
   .grid .cell.cell-hero.cell-third { grid-column:span 2; width:auto; justify-self:stretch; }
+  /* 28 nov. 2026 : Désir est montée à côté du Pantone ; le montage split screen prend toute sa ligne */
+  .grid .cell:nth-child(6) { display:none; }
+  .grid .cell.cell-hero.cell-third { grid-column:1 / -1; }
 }
 }
 /* Au repos, seule la case regardée reste visible sur fond blanc ; tout le reste réapparaît au moindre mouvement */
@@ -204,10 +207,14 @@ html, body { overflow-x: hidden; max-width: 100%; }
   .grid .cell.quatuor-mobile { display:grid !important; order:-6; grid-column:span 2 !important; aspect-ratio:auto !important; background:transparent !important;
     grid-template-columns:1fr 1fr; gap:4px; align-self:start; }
   .quatuor-mobile .q { aspect-ratio:16/9; }
+  /* 28 nov. 2026 : salon retiré : Pantone + appareil côte à côte, gélules dessous sur toute la largeur ; Désir dessous, en carré */
+  .grid .cell.quatuor-mobile { grid-column:1 / -1 !important; }
+  .quatuor-mobile .q:nth-child(3) { grid-column:1 / -1; }
   .grid .cell:nth-child(6) { order:-5; grid-column:span 1 !important; aspect-ratio:auto !important; }
 
   /* Toutes les cases en carré 1/1 par défaut */
   .cell:nth-child(n) { grid-column:span 1 !important; aspect-ratio:1/1 !important; background:#0a0a0a; }
+  .grid .cell:nth-child(6) { grid-column:1 / -1 !important; aspect-ratio:1/1 !important; }   /* 28 nov. 2026 : Désir en grand carré sous le trio */
 
   /* 1ère case : photo pleine largeur */
   .cell:nth-child(1) { grid-column:span 3 !important; aspect-ratio:16/9 !important; }
@@ -521,9 +528,9 @@ const CONFIG = [
   // Ajouts placés en haut sans décaler les formes des autres cases : ils restent EN FIN de tableau (les tailles des cases dépendent
   // de leur position, nth-child) et la classe 'ajout-l4' la met seule en ligne 4 ; tout le reste descend d'une ligne.
   {type:'mosaique', t:'Sans titre XIII', s:'Images IA · 2026', horsCompte:true, cls:'mosaique-haut', blocs:[['../serie/images/serie_17.jpg','m-couple'],['../serie/images/serie_16.jpg','m-clown']]},   // 12 nov. 2026 : seule la ligne couple + clown reste entre le nouveau film et Mirror   // ligne 1 (9 nov. 2026) : couple + clown, femme sous blister dessous ; à droite les dos à dos coupés en deux panneaux
-  {type:'trio', t:'Sans titre XII', s:'Images IA · 2026', horsCompte:true, cls:'ajout-l4', images:[['../images/ia_pantone.jpg',1344,768],['../images/ia_trio_salon.jpg',1344,768]]},   // ligne 5 : Pantone + salon aux polaroïds (9 nov. 2026)
+  {type:'trio', t:'Sans titre XII', s:'Images IA · 2026', horsCompte:true, cls:'ajout-l4', images:[['../images/ia_pantone.jpg',1344,768],['../images/image4.jpg',1024,1024]]},   // 28 nov. 2026 : salon aux polaroïds retiré ; Désir (carrée) vient à côté du Pantone, dans son format   // ligne 5 : Pantone + salon aux polaroïds (9 nov. 2026)
   {type:'trio', t:'Sans titre XIV', s:'Images IA · 2026', horsCompte:true, cls:'ajout-l5', images:[['../images/ia_trio_appareil.jpg',1244,768],['../images/ia_gelules_hanche.jpg',1774,1014]]},   // ligne 6 : appareil photo + gélules sur la hanche (9 nov. 2026)
-  {type:'mosaique', t:'Sans titre XII', s:'Images IA · 2026', horsCompte:true, cls:'quatuor-mobile', blocs:[['../images/ia_pantone.jpg','q'],['../images/ia_trio_salon.jpg','q'],['../images/ia_trio_appareil.jpg','q'],['../images/ia_gelules_hanche.jpg','q']]},   // mobile seulement : les quatre images en carré, Désir à droite
+  {type:'mosaique', t:'Sans titre XII', s:'Images IA · 2026', horsCompte:true, cls:'quatuor-mobile', blocs:[['../images/ia_pantone.jpg','q'],['../images/ia_trio_appareil.jpg','q'],['../images/ia_gelules_hanche.jpg','q']]},   // mobile seulement : les quatre images en carré, Désir à droite
   {type:'vimeo', t:'Mirror',            s:'Film IA · 2025', vimeoId:'1189011702', duree:'1:03', preview:'../images/mirror.mov?v=4', hero:true, top:true, sound:true, cls:'ligne-un'},   // 18 nov. 2026 : Mirror et Sans titre XVI intervertis (Mirror en première ligne)
   {type:'mosaique', t:'Sans titre XIII', s:'Images IA · 2026', horsCompte:true, cls:'mosaique-bas', blocs:[['../images/ia_blister_corps.jpg','m-blister'],['../images/ia_dos_fille.jpg?v=2','m-fille'],['../images/ia_dos_garcon.jpg?v=2','m-garcon']]},   // 12 nov. 2026 : blister + fille/garçon, sous Shore Stories
 ];
