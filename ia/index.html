@@ -1103,12 +1103,13 @@ CONFIG.forEach((item,i)=>{
     c.style.setProperty('flex',r+' '+r+' '+(r*H0)+'px','important');
     c.style.setProperty('aspect-ratio',String(r),'important');
     c.style.setProperty('width','auto','important');
+    c.style.setProperty('align-self','flex-start','important');   // garde sa hauteur, même à côté d'un film avec mention
   }
   let libres=null;
   function appliquer(){
     if(!mq.matches){
       grid.classList.remove('souple');
-      [...grid.children].forEach(c=>{ c.style.removeProperty('flex'); c.style.removeProperty('aspect-ratio'); c.style.removeProperty('width'); });
+      [...grid.children].forEach(c=>{ c.style.removeProperty('align-self'); c.style.removeProperty('flex'); c.style.removeProperty('aspect-ratio'); c.style.removeProperty('width'); });
       return;
     }
     if(!libres){
