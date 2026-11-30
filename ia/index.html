@@ -401,9 +401,10 @@ footer span { font-family:'Barlow',sans-serif; font-size:.6rem; letter-spacing:.
   .grid.souple > .cell.quatuor-mobile .q:nth-child(2) { aspect-ratio:1774/1014; }
 }
 /* 30 nov. 2026 : au blanc, la vidéo seule revient au centre ; Air sans ses deux sculptures */
-.grid .cell { transition:opacity .5s ease, translate .7s ease; }
+.grid .cell { transition:opacity .5s ease, translate .7s ease, scale .7s ease; }
 .cell-air.avec-cote .vimeo-wrap, .cell-air.avec-cote .bloc.cote { transition:translate .7s ease, opacity .5s ease; }
 body.calme .grid .cell.focus { translate:var(--dxc,0) 0; }
+body.calme .grid .cell.focus.zoom { translate:var(--dxc,0) var(--dyc,0); scale:var(--sc,1); z-index:60; }   /* 30 nov. 2026 : Moon cliqué, agrandi au centre de l'écran sur le blanc */
 body.calme .cell-air.avec-cote.focus .vimeo-wrap { translate:var(--dxw,0) 0; }
 body.calme .cell-air.avec-cote.focus .bloc.cote { opacity:0; }
 @media (max-width:768px){
@@ -1083,7 +1084,7 @@ CONFIG.forEach((item,i)=>{
         }
         if(item.sonAuClic){
           // muette ; un clic ou un toucher la relance depuis le début avec le son ; elle redevient muette quand elle quitte l'écran
-          const sonner=()=>{ vid.muted=false; vid.removeAttribute('muted'); try{ vid.currentTime=0; }catch(e){} const p=vid.play(); if(p) p.catch(()=>{ vid.muted=true; }); };
+          const sonner=()=>{ if(window.__zoomer) window.__zoomer(cell); vid.muted=false; vid.removeAttribute('muted'); try{ vid.currentTime=0; }catch(e){} const p=vid.play(); if(p) p.catch(()=>{ vid.muted=true; }); };
           wrap.style.cursor='pointer'; wrap.addEventListener('click',sonner); auToucher(wrap,sonner);
           new IntersectionObserver(es=>es.forEach(en=>{ if(!en.isIntersecting) vid.muted=true; })).observe(wrap);
         }
@@ -1194,7 +1195,7 @@ CONFIG.forEach((item,i)=>{
     if(!libres){
       const lg=grid.getBoundingClientRect().width;
       if(lg<50){ setTimeout(appliquer,300); return; }   // page pas encore affichée : on réessaie
-      libres=[...grid.children].filter(c=>{ const w=c.getBoundingClientRect().width; return w>0 && (c.classList.contains('cell-series') || c.classList.contains('libre-tel') || (w<lg-2 && !c.querySelector('.bloc') && (c.querySelector(':scope > img') || c.querySelector('video')))); });   // la série (jupe relevée) n'est plus seule en pleine largeur
+      libres=[...grid.children].filter(c=>{ const w=c.getBoundingClientRect().width; return w>0 && !c.classList.contains('avec-mention') && (c.classList.contains('cell-series') || c.classList.contains('libre-tel') || (w<lg-2 && !c.querySelector('.bloc') && (c.querySelector(':scope > img') || c.querySelector('video')))); });   // la série (jupe relevée) n'est plus seule en pleine largeur
       libres.forEach(c=>{
         const im=c.querySelector(':scope > img') || (c.classList.contains('cell-series') && c.querySelector('img')); if(im){ im.loading='eager'; im.addEventListener('load',rangerBientot); }
         const v=c.querySelector('video'); if(v){ v.addEventListener('loadedmetadata',rangerBientot); }
@@ -1392,8 +1393,22 @@ document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
     const w=c.classList.contains('avec-cote') && c.querySelector('.vimeo-wrap');
     if(w){ const rw=w.getBoundingClientRect(); c.style.setProperty('--dxw', Math.round((r.left+r.right)/2-(rw.left+rw.right)/2)+'px'); }
   }
+  // 30 nov. 2026 : Moon, au clic, s'agrandit au centre de l'écran, seul sur le blanc ; un défilement ou un toucher à côté le remet en place
+  let zoom=null, yZoom=0, tZoom=0;
+  function finZoom(){ if(!zoom) return; zoom.classList.remove('zoom'); zoom=null; }
+  window.__zoomer=c=>{
+    finZoom(); clearTimeout(minuterie);
+    grille.querySelectorAll('.cell.focus').forEach(x=>x.classList.remove('focus'));
+    const r=c.getBoundingClientRect(), g=grille.getBoundingClientRect(), vh=window.innerHeight;
+    const sc=Math.max(1, Math.min(g.width*.92/r.width, vh*.8/r.height));
+    c.style.setProperty('--dxc', Math.round((g.left+g.right)/2-(r.left+r.right)/2)+'px');
+    c.style.setProperty('--dyc', Math.round(vh/2-(r.top+r.bottom)/2)+'px');
+    c.style.setProperty('--sc', sc.toFixed(3));
+    zoom=c; yZoom=window.scrollY; tZoom=Date.now();
+    c.classList.add('focus','on','zoom'); document.body.classList.add('calme');
+  };
   function calmer(){
-    if(arret) return;                                    // le visiteur est sorti du mode : la mosaïque reste visible
+    if(arret || zoom) return;                                    // le visiteur est sorti du mode : la mosaïque reste visible
     if(document.getElementById('lb').classList.contains('on')) { armer(); return; }
     // souris ou doigt au-dessus de la première vidéo (nom, texte de présentation) : le texte reste affiché, pas de blanc
     const haut=grille.querySelector('.cell-top');
@@ -1426,6 +1441,7 @@ document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
     if(avaler){ if(e.cancelable) e.preventDefault(); e.stopPropagation(); if(typeof relancer==='function') relancer(); if(typeof arbitrer==='function') arbitrer(true); } };
   // ordinateur : le clic
   document.addEventListener('click',e=>{
+    if(zoom && Date.now()-tZoom>400 && !e.target.closest('.cell.zoom')){ finZoom(); document.body.classList.remove('calme'); armer(); return; }
     if(arret || Date.now()-tBlanc>3000 || document.getElementById('lb').classList.contains('on')) return;
     if(horsVideo(e.target)) sortir(e, true);
   },true);
@@ -1435,13 +1451,14 @@ document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
   document.addEventListener('touchstart',e=>{ const p=e.touches[0]; tx=p.clientX; ty=p.clientY; tt=Date.now(); surBlanc=document.body.classList.contains('calme') || Date.now()-tBlanc<3000; },{capture:true,passive:true});
   document.addEventListener('touchend',e=>{
     if(arret || !surBlanc || document.getElementById('lb').classList.contains('on')) return;
+    if(zoom){ return; }
     const p=e.changedTouches[0]; if(Math.abs(p.clientX-tx)>10 || Math.abs(p.clientY-ty)>10 || Date.now()-tt>700) return;
     if(horsVideo(e.target)) sortir(e, false);
   },{capture:true,passive:true});
   let agi=false;
-  function reveiller(){ agi=true; document.body.classList.remove('calme'); armer(); }
+  function reveiller(e){ if(zoom && (Date.now()-tZoom<700 || e.type==='mousemove' || e.type==='mousedown' || e.type==='touchstart')) return; finZoom(); agi=true; document.body.classList.remove('calme'); armer(); }
   // défilement qui continue après le geste (élan sur téléphone, barre de défilement) : on reste éveillé
-  window.addEventListener('scroll',()=>{ if(agi){ document.body.classList.remove('calme'); armer(); } },{passive:true});
+  window.addEventListener('scroll',()=>{ if(zoom){ if(Math.abs(window.scrollY-yZoom)<30) return; finZoom(); } if(agi){ document.body.classList.remove('calme'); armer(); } },{passive:true});
   ['mousemove','wheel','touchstart','touchmove','keydown','mousedown'].forEach(ev=>window.addEventListener(ev,reveiller,{passive:true}));
   // à l'arrivée : la première vidéo seule, tout de suite
   const premiere=grille.querySelector('.cell-top');
