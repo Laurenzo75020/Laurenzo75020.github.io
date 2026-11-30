@@ -447,3 +447,4 @@ Sources hors dépôt, toutes dans `~/Desktop/FACES/` : `11111` (+ `_PL1`), `2222
 - 30 nov. 2026 : page IA, à la fin de chaque film la page glisse vers le film suivant (ou descend de 60 % d'écran s'il n'y en a plus), même après que le visiteur a fait défiler la page ; on s'abstient seulement s'il vient de bouger (1,5 s) ou si le film n'est plus au centre.
 - 30 nov. 2026 : page IA, série Le Réel avec l'image 9 en tête ; Moon muette, son au clic seulement ; ordinateur : la série reprend sa case 16:9, image9/image14/image26 en 16:9 (plus recadrées).
 - 30 nov. 2026 : menus de toutes les pages, « Macro IA » renommé « Macro » (libellé seulement, adresse macro/ inchangée) et placé après Bombek (plus collé à IA).
+- 30 nov. 2026 : IA mobile, la série Le Réel n'était plus visible (minuscule, à trois sur sa ligne) : Moon rejoint la ligne du dessus, la série reste avec le polaroïd.
