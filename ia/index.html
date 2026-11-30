@@ -408,6 +408,15 @@ body.calme .cell-air.avec-cote.focus .bloc.cote { opacity:0; }
   .cell.pas-iso-mobile .voir-film, .cell.pas-iso-mobile .regarder { display:none !important; }
   .grid.souple > .cell.pas-iso-mobile { margin-bottom:0 !important; }
 }
+/* 30 nov. 2026 (ordinateur) : Faces seul sur sa ligne ; la vidéo des bulles descend sur la ligne de l'appareil photo et des gélules
+   (les trois à la même hauteur, chacune dans son format) */
+@media (min-width:769px){
+  .grid .cell:nth-child(39) { grid-column:1 / -1 !important; }
+  .grid .cell:nth-child(1) { display:none !important; }
+}
+/* 30 nov. 2026 : Breaking-Up en grand, seul sur sa ligne, sur ordinateur et sur téléphone */
+.grid .cell.bu-grand { grid-column:1 / -1 !important; aspect-ratio:16/9 !important; }
+@media (min-width:769px){ .grid .cell.bu-grand { width:min(100%, calc(80vh * 16 / 9)); justify-self:center; } }
 @media (min-width:769px){ .grid .cell:nth-child(37) { grid-column:span 1 !important; aspect-ratio:8/9 !important; } }   /* 28 nov. 2026 (bis) : le visage rouge (carré) comble la dernière ligne, à côté du baiser */   /* 28 nov. 2026 : le visage rouge, seul en bas, en pleine largeur (pas de blanc) */
 @media (max-width:768px){
   .grid .cell.serie-masques { grid-column:1 / -1 !important; aspect-ratio:auto !important; background:transparent !important; grid-template-columns:.896fr 1fr; grid-template-rows:auto auto auto; gap:4px; }
@@ -533,7 +542,7 @@ const CONFIG = [
   {type:'image', t:'Sans titre XII',    s:'Image IA · 2026', src:'../images/ia_pantone.jpg'},   // 28 nov. 2026 : le Pantone à la place du visage rouge (Nuit blanche), qui descend plus bas
   {type:'image', t:'Fragment',          s:'Image IA · 2025'},
   // Ligne 4 : Breaking-Up 16/9 + carré + carré
-  {type:'vimeo', t:'Breaking-Up',       s:'Film IA · 2025', vimeoId:'1189011706', duree:'0:38', preview:'../images/break_up.mov?v=2', sound:true},   // 30 nov. 2026 : avec le son, et le blanc (recentré) aussi sur téléphone
+  {type:'vimeo', t:'Breaking-Up',       s:'Film IA · 2025', vimeoId:'1189011706', duree:'0:38', preview:'../images/break_up.mov?v=2', sound:true, cls:'bu-grand'},   // 30 nov. 2026 : avec le son, et le blanc (recentré) aussi sur téléphone
   {type:'image', t:"L'Ombre",           s:'Image IA · 2025'},
   {type:'hidden', t:'Mémoire',          s:'Image IA · 2024'},
   // Ligne 4b : Le Réel série (span2) + carré + carré
@@ -586,7 +595,7 @@ const CONFIG = [
   // de leur position, nth-child) et la classe 'ajout-l4' la met seule en ligne 4 ; tout le reste descend d'une ligne.
   {type:'mosaique', t:'Sans titre XIII', s:'Images IA · 2026', horsCompte:true, cls:'mosaique-haut', blocs:[['../serie/images/serie_17.jpg','m-couple'],['../serie/images/serie_16.jpg','m-clown']]},   // 12 nov. 2026 : seule la ligne couple + clown reste entre le nouveau film et Mirror   // ligne 1 (9 nov. 2026) : couple + clown, femme sous blister dessous ; à droite les dos à dos coupés en deux panneaux
   {type:'trio', t:'Sans titre XII', s:'Images IA · 2026', horsCompte:true, cls:'ajout-l4', images:[['../images/ia_pantone.jpg',1344,768]]},   // 28 nov. 2026 : ligne masquée (Pantone plus bas, Désir dans le bloc de la série)   // 28 nov. 2026 : salon aux polaroïds retiré ; Désir (carrée) vient à côté du Pantone, dans son format   // ligne 5 : Pantone + salon aux polaroïds (9 nov. 2026)
-  {type:'trio', t:'Sans titre XIV', s:'Images IA · 2026', horsCompte:true, cls:'ajout-l5', images:[['../images/ia_trio_appareil.jpg',1244,768],['../images/ia_gelules_hanche.jpg',1774,1014]]},   // ligne 6 : appareil photo + gélules sur la hanche (9 nov. 2026)
+  {type:'trio', t:'Sans titre XIV', s:'Images IA · 2026', horsCompte:true, cls:'ajout-l5', noIso:true, images:[['../images/structure_loop.mov?v=3',1280,720,'video'],['../images/ia_trio_appareil.jpg',1244,768],['../images/ia_gelules_hanche.jpg',1774,1014]]},   // ligne 6 : appareil photo + gélules sur la hanche (9 nov. 2026)
   {type:'mosaique', t:'Sans titre XII', s:'Images IA · 2026', horsCompte:true, cls:'quatuor-mobile', blocs:[['../images/ia_trio_appareil.jpg','q'],['../images/ia_gelules_hanche.jpg','q']]},   // mobile seulement : les quatre images en carré, Désir à droite
   {type:'vimeo', t:'Mirror',            s:'Film IA · 2025', vimeoId:'1189011702', duree:'1:03', preview:'../images/mirror.mov?v=4', hero:true, top:true, sound:true, cls:'ligne-un'},   // 18 nov. 2026 : Mirror et Sans titre XVI intervertis (Mirror en première ligne)
   // 28 nov. 2026 : la série aux masques en un seul bloc, remontée sous Shore Stories (avant le blister), chaque image dans son format : Spectre en grand, les deux masques superposés, Désir en carré
@@ -904,8 +913,13 @@ CONFIG.forEach((item,i)=>{
     });
   } else if(item.type==='trio'){
     // trois images côte à côte, à la même hauteur, chacune ouvre la visionneuse
-    const srcs=item.images.map(x=>x[0]); cell._lbSrcs=srcs;
-    item.images.forEach(([src,w,h])=>{
+    const srcs=item.images.filter(x=>x[3]!=='video').map(x=>x[0]); cell._lbSrcs=srcs;
+    item.images.forEach(([src,w,h,genre])=>{
+      if(genre==='video'){      // vidéo muette en boucle, à la même hauteur que les images
+        const v=document.createElement('video'); v.src=src; lazyVideo(v);
+        v.style.cssText=`position:static;flex:${w/h} 1 0;min-width:0;width:auto;height:auto;aspect-ratio:${w}/${h};object-fit:cover;display:block;`;
+        cell.appendChild(v); return;
+      }
       const im=document.createElement('img');
       im.src=src; im.alt=item.t; im.loading='lazy';
       im.style.cssText=`position:static;flex:${w/h} 1 0;min-width:0;width:auto;height:auto;aspect-ratio:${w}/${h};object-fit:cover;display:block;cursor:pointer;`;

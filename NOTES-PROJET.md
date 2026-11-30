@@ -440,3 +440,4 @@ Sources hors dépôt, toutes dans `~/Desktop/FACES/` : `11111` (+ `_PL1`), `2222
 - 30 nov. 2026 : page IA, le blanc et le son ne se déclenchent que si le centre de la vidéo est dans le quart central de l'écran (avant : tiers pour le son, n'importe où pour le blanc).
 - 30 nov. 2026 : page IA téléphone, la vidéo des bulles (Sans titre I) partage sa ligne avec l'appareil photo et les gélules, superposés à droite.
 - 30 nov. 2026 : page IA, Breaking-Up retrouve le blanc (recentré) sur téléphone, et passe avec le son (comme les autres films).
+- 30 nov. 2026 : page IA ordinateur, Faces seul sur sa ligne ; la vidéo des bulles rejoint l'appareil photo et les gélules (trio, vidéo à gauche) ; Breaking-Up en grand sur les deux versions.
