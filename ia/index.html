@@ -296,7 +296,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
 .cell img, .cell video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s cubic-bezier(.25,.46,.45,.94); }
 .cell:hover img, .cell:hover video { transform:scale(1.04); }
 /* Series: caption sans titre, icône toujours visible */
-.cell .series-icon { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; z-index:10; opacity:1; pointer-events:none; }
+.cell .series-icon { position:absolute; right:8px; bottom:7px; z-index:10; pointer-events:none; font-family:'Barlow',sans-serif; font-weight:600; font-size:.62rem; letter-spacing:.12em; color:#fff; opacity:.85; text-shadow:0 0 4px rgba(0,0,0,.45); }   /* 30 nov. 2026 : plus de grosse flèche au centre ; un petit compteur discret en bas à droite indique la série */
 .cell .series-dots { display:none; }
 .cell .series-dots span { width:5px; height:5px; border-radius:50%; background:rgba(255,255,255,.4); transition:background .2s; }
 .cell .series-dots span.active { background:#fff; }
@@ -964,7 +964,7 @@ CONFIG.forEach((item,i)=>{
     const img=strip.querySelectorAll('img')[0];
     const icon=document.createElement('div');
     icon.className='series-icon';
-    icon.innerHTML=`<svg width="48" height="48" viewBox="0 0 56 56"><circle cx="28" cy="28" r="28" fill="rgba(255,255,255,.82)"/><polyline points="20,18 36,28 20,38" fill="none" stroke="#0a0a0a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    icon.textContent=`1/${imgs.length}`;
     cell.appendChild(icon);
     const dots=document.createElement('div');
     dots.className='series-dots';
@@ -979,7 +979,7 @@ CONFIG.forEach((item,i)=>{
     function goTo(n){
       idx=(n+imgs.length)%imgs.length;
       strip.style.transform=`translateX(-${idx*(100/imgs.length)}%)`;
-      dots.querySelectorAll('span').forEach((d,di)=>d.classList.toggle('active',di===idx));
+      dots.querySelectorAll('span').forEach((d,di)=>d.classList.toggle('active',di===idx)); icon.textContent=`${idx+1}/${imgs.length}`;
       cap.querySelector('span').textContent=`${item.s} · ${idx+1}/${imgs.length}`;
     }
     prev.onclick=(e)=>{ e.stopPropagation(); goTo(idx-1); };

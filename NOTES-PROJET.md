@@ -449,3 +449,4 @@ Sources hors dépôt, toutes dans `~/Desktop/FACES/` : `11111` (+ `_PL1`), `2222
 - 30 nov. 2026 : menus de toutes les pages, « Macro IA » renommé « Macro » (libellé seulement, adresse macro/ inchangée) et placé après Bombek (plus collé à IA).
 - 30 nov. 2026 : IA mobile, la série Le Réel n'était plus visible (minuscule, à trois sur sa ligne) : Moon rejoint la ligne du dessus, la série reste avec le polaroïd.
 - 30 nov. 2026 (bis) : IA mobile, Moon n'est plus jamais seul : la série Le Réel en pleine largeur, puis le polaroïd et Moon côte à côte.
+- 30 nov. 2026 : séries IA, la grosse flèche centrale remplacée par un petit compteur discret en bas à droite (1/9).
