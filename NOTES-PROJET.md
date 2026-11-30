@@ -446,3 +446,4 @@ Sources hors dépôt, toutes dans `~/Desktop/FACES/` : `11111` (+ `_PL1`), `2222
 - 30 nov. 2026 : Breaking-Up, le site montre le film entier (images/break_up.mov, 0 à 36,1 s, jusqu'à la fin du fondu au noir) ; plus de mention « version complète » ni de lien Vimeo (sansVersion) ; figé ensuite sur la première image (0,5 s).
 - 30 nov. 2026 : page IA, à la fin de chaque film la page glisse vers le film suivant (ou descend de 60 % d'écran s'il n'y en a plus), même après que le visiteur a fait défiler la page ; on s'abstient seulement s'il vient de bouger (1,5 s) ou si le film n'est plus au centre.
 - 30 nov. 2026 : page IA, série Le Réel avec l'image 9 en tête ; Moon muette, son au clic seulement ; ordinateur : la série reprend sa case 16:9, image9/image14/image26 en 16:9 (plus recadrées).
+- 30 nov. 2026 : menus de toutes les pages, « Macro IA » renommé « Macro » (libellé seulement, adresse macro/ inchangée) et placé après Bombek (plus collé à IA).
