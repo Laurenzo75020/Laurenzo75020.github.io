@@ -1174,7 +1174,7 @@ CONFIG.forEach((item,i)=>{
       const lignes=[]; let l=[], larg=0;
       gr.forEach(c=>{ const r=format(c)||1, w=r*H0; if(l.length && larg+GAP+w>W){ lignes.push(l); l=[]; larg=0; } larg+=(l.length?GAP:0)+w; l.push({c,r}); });
       if(l.length) lignes.push(l);
-      for(let k=1;k<lignes.length;k++) if(lignes[k].length===1){ let j=k-1; if(j>0 && lignes[j].some(x=>x.c.classList.contains('cell-series'))) j--; lignes[j].push(lignes[k][0]); lignes.splice(k,1); k--; }   // jamais seule ; 30 nov. 2026 : jamais sur la ligne de la série Le Réel (elle y devenait minuscule), elle remonte d'une ligne
+      for(let k=1;k<lignes.length;k++) if(lignes[k].length===1){ const av=lignes[k-1]; if(av.length>1 && av.some(x=>x.c.classList.contains('cell-series'))){ const autre=av.filter(x=>!x.c.classList.contains('cell-series')).pop(); av.splice(av.indexOf(autre),1); lignes[k].unshift(autre); continue; } av.push(lignes[k][0]); lignes.splice(k,1); k--; }   // jamais seule ; 30 nov. 2026 : jamais sur la ligne de la série Le Réel (elle y devenait minuscule) : la voisine de la série descend la rejoindre
       lignes.forEach(li=>{ const somme=li.reduce((a,x)=>a+x.r,0), utile=W-GAP*(li.length-1);
         li.forEach(x=>poser(x.c, Math.max(0, utile*x.r/somme-1), x.r)); });
     });
