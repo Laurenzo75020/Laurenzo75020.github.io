@@ -296,7 +296,8 @@ html, body { overflow-x: hidden; max-width: 100%; }
 .cell img, .cell video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s cubic-bezier(.25,.46,.45,.94); }
 .cell:hover img, .cell:hover video { transform:scale(1.04); }
 /* Series: caption sans titre, icône toujours visible */
-.cell .series-icon { position:absolute; right:8px; bottom:7px; z-index:10; pointer-events:none; font-family:'Barlow',sans-serif; font-weight:600; font-size:.62rem; letter-spacing:.12em; color:#fff; opacity:.85; text-shadow:0 0 4px rgba(0,0,0,.45); }   /* 30 nov. 2026 : plus de grosse flèche au centre ; un petit compteur discret en bas à droite indique la série */
+.cell .series-icon b { font-weight:400; font-size:1.25rem; line-height:0; margin-left:.35em; position:relative; top:.08em; }   /* la flèche à côté du compteur */
+.cell .series-icon { position:absolute; right:8px; bottom:9px; display:flex; align-items:center; z-index:10; pointer-events:none; font-family:'Barlow',sans-serif; font-weight:600; font-size:.62rem; letter-spacing:.12em; color:#fff; opacity:.85; text-shadow:0 0 4px rgba(0,0,0,.45); }   /* 30 nov. 2026 : plus de grosse flèche au centre ; un petit compteur discret en bas à droite indique la série */
 .cell .series-dots { display:none; }
 .cell .series-dots span { width:5px; height:5px; border-radius:50%; background:rgba(255,255,255,.4); transition:background .2s; }
 .cell .series-dots span.active { background:#fff; }
@@ -964,7 +965,7 @@ CONFIG.forEach((item,i)=>{
     const img=strip.querySelectorAll('img')[0];
     const icon=document.createElement('div');
     icon.className='series-icon';
-    icon.textContent=`1/${imgs.length}`;
+    icon.innerHTML=`<span>1/${imgs.length}</span><b>›</b>`;
     cell.appendChild(icon);
     const dots=document.createElement('div');
     dots.className='series-dots';
@@ -979,13 +980,21 @@ CONFIG.forEach((item,i)=>{
     function goTo(n){
       idx=(n+imgs.length)%imgs.length;
       strip.style.transform=`translateX(-${idx*(100/imgs.length)}%)`;
-      dots.querySelectorAll('span').forEach((d,di)=>d.classList.toggle('active',di===idx)); icon.textContent=`${idx+1}/${imgs.length}`;
+      dots.querySelectorAll('span').forEach((d,di)=>d.classList.toggle('active',di===idx)); icon.querySelector('span').textContent=`${idx+1}/${imgs.length}`;
       cap.querySelector('span').textContent=`${item.s} · ${idx+1}/${imgs.length}`;
     }
     prev.onclick=(e)=>{ e.stopPropagation(); goTo(idx-1); };
     next.onclick=(e)=>{ e.stopPropagation(); goTo(idx+1); };
     cell.appendChild(prev);
     cell.appendChild(next);
+    // 30 nov. 2026 : la première fois que la série arrive à l'écran, l'image glisse un peu vers la gauche puis revient (« il y en a d'autres »)
+    if('IntersectionObserver' in window){
+      const io=new IntersectionObserver(es=>{ es.forEach(en=>{ if(!en.isIntersecting || idx!==0) return; io.disconnect();
+        setTimeout(()=>{ strip.style.transition='transform .55s cubic-bezier(.25,.46,.45,.94)'; strip.style.transform='translateX(calc(0% - 14%/'+imgs.length+'))';
+          setTimeout(()=>{ strip.style.transform=`translateX(${getOffset()}%)`; setTimeout(()=>{ strip.style.transition='transform .35s cubic-bezier(.25,.46,.45,.94)'; },600); },650); },500);
+      }); },{threshold:.7});
+      io.observe(cell);
+    }
     let touchStartX=0, touchStartY=0, isSwiping=false, baseOffset=0;
     function getOffset(){ return -idx*(100/imgs.length); }
     track.addEventListener('touchstart',e=>{ touchStartX=e.touches[0].clientX; touchStartY=e.touches[0].clientY; isSwiping=true; baseOffset=getOffset(); strip.style.transition='none'; },{passive:true});
