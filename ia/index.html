@@ -545,7 +545,7 @@ const CONFIG = [
   {type:'image', t:'Sans titre XII',    s:'Image IA · 2026', src:'../images/ia_pantone.jpg'},   // 28 nov. 2026 : le Pantone à la place du visage rouge (Nuit blanche), qui descend plus bas
   {type:'image', t:'Fragment',          s:'Image IA · 2025'},
   // Ligne 4 : Breaking-Up 16/9 + carré + carré
-  {type:'vimeo', t:'Breaking-Up',       s:'Film IA · 2025', vimeoId:'1189011706', duree:'0:38', preview:'../images/break_up.mov?v=3', sound:true, cls:'bu-grand'},   // 30 nov. 2026 : avec le son, et le blanc (recentré) aussi sur téléphone
+  {type:'vimeo', t:'Breaking-Up',       s:'Film IA · 2025', vimeoId:'1189011706', duree:'0:38', preview:'../images/break_up.mov?v=4', sound:true, cls:'bu-grand', sansVersion:true, imageFixe:0.5},   // 30 nov. 2026 : le film entier (jusqu'au fondu au noir) ; pas de « version complète » ; figé ensuite sur la première image   // 30 nov. 2026 : avec le son, et le blanc (recentré) aussi sur téléphone
   {type:'image', t:"L'Ombre",           s:'Image IA · 2025'},
   {type:'hidden', t:'Mémoire',          s:'Image IA · 2024'},
   // Ligne 4b : Le Réel série (span2) + carré + carré
@@ -660,7 +660,7 @@ function figer(vid){
     im.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;z-index:3;';
     wrap.appendChild(im);
   }
-  if(wrap && !wrap.querySelector('.regarder')){
+  if(wrap && !wrap.querySelector('.regarder') && !wrap.closest('.sans-version')){      // sans-version : le film entier est déjà sur la page
     const r=document.createElement('div'); r.className='regarder';
     r.setAttribute('data-fr','Voir la version complète ?'); r.setAttribute('data-en','Watch the full video?');
     r.textContent=(typeof window.t==='function') ? window.t('Voir la version complète ?','Watch the full video?') : 'Voir la version complète ?';
@@ -901,7 +901,8 @@ CONFIG.forEach((item,i)=>{
   if(item.hero) cell.classList.add('cell-hero');
   if(item.third) cell.classList.add('cell-third');
   if(item.noIso) cell.classList.add('no-iso');
-  if(item.pasIsoMobile) cell.classList.add('pas-iso-mobile');      // téléphone : ni blanc ni « Voir la version complète »      // cette vidéo ne s'isole pas sur fond blanc
+  if(item.pasIsoMobile) cell.classList.add('pas-iso-mobile');
+  if(item.sansVersion) cell.classList.add('sans-version');      // téléphone : ni blanc ni « Voir la version complète »      // cette vidéo ne s'isole pas sur fond blanc
   if(item.top) cell.classList.add('cell-top');
   if(item.cls) cell.classList.add(item.cls);   // placement particulier (voir le CSS)
 
@@ -1068,7 +1069,7 @@ CONFIG.forEach((item,i)=>{
         }
         if(item.sound) avecSon(vid, wrap, false);        // le clic sur la case ouvre toujours le film ; le bouton gère le son
         if(!item.noLink && item.duree){ enApercu(vid, item.vimeoId, item.imageFixe); if(!item.sound) apercuObs.observe(vid); }
-        if(!item.noLink && item.duree){
+        if(!item.noLink && item.duree && !item.sansVersion){
           // mention discrète sous le cadre, à gauche : il existe une version longue (reste visible au blanc)
           const m=document.createElement('a'); m.className='voir-film'; m.href='#';
           m.textContent='Voir la version complète · '+item.duree+' →'; m.setAttribute('data-en','Watch the full video · '+item.duree+' →');
@@ -1077,7 +1078,7 @@ CONFIG.forEach((item,i)=>{
           if(cell._bordGauche) m.style.left=(cell._bordGauche*100).toFixed(2)+'%';
           cell.classList.add('avec-mention'); cell.appendChild(m);
         }
-        if(!item.noLink){
+        if(!item.noLink && !item.sansVersion){
           wrap.style.cursor='none';
           wrap.addEventListener('click',()=>openLbVideo(item.vimeoId));
           auToucher(wrap,()=>openLbVideo(item.vimeoId));
