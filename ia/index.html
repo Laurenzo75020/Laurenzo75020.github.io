@@ -296,8 +296,8 @@ html, body { overflow-x: hidden; max-width: 100%; }
 .cell img, .cell video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s cubic-bezier(.25,.46,.45,.94); }
 .cell:hover img, .cell:hover video { transform:scale(1.04); }
 /* Series: caption sans titre, icône toujours visible */
-.cell .series-icon b { display:block; line-height:0; margin-bottom:5px; margin-right:1px; filter:drop-shadow(0 0 3px rgba(0,0,0,.45)); }   /* la flèche, fine et grande, au-dessus du compteur */
-.cell .series-icon { position:absolute; right:8px; bottom:9px; display:flex; flex-direction:column; align-items:flex-end; z-index:10; pointer-events:none; font-family:'Barlow',sans-serif; font-weight:600; font-size:.62rem; letter-spacing:.12em; color:#fff; opacity:.85; text-shadow:0 0 4px rgba(0,0,0,.45); }   /* 30 nov. 2026 : plus de grosse flèche au centre ; un petit compteur discret en bas à droite indique la série */
+.cell .series-icon b { display:block; line-height:0; margin-bottom:12px; margin-right:2px; filter:drop-shadow(0 0 4px rgba(0,0,0,.45)); }   /* la flèche, fine et grande, au-dessus du compteur */
+.cell .series-icon { position:absolute; right:18px; bottom:18px; display:flex; flex-direction:column; align-items:flex-end; z-index:10; pointer-events:none; font-family:'Barlow',sans-serif; font-weight:600; font-size:1.86rem; letter-spacing:.12em; color:#fff; opacity:.85; text-shadow:0 0 6px rgba(0,0,0,.45); }   /* 30 nov. 2026 : plus de grosse flèche au centre ; un petit compteur discret en bas à droite indique la série */
 .cell .series-dots { display:none; }
 .cell .series-dots span { width:5px; height:5px; border-radius:50%; background:rgba(255,255,255,.4); transition:background .2s; }
 .cell .series-dots span.active { background:#fff; }
@@ -965,7 +965,7 @@ CONFIG.forEach((item,i)=>{
     const img=strip.querySelectorAll('img')[0];
     const icon=document.createElement('div');
     icon.className='series-icon';
-    icon.innerHTML=`<b><svg width="14" height="30" viewBox="0 0 14 30"><polyline points="2,2 12,15 2,28" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></b><span>1/${imgs.length}</span>`;
+    icon.innerHTML=`<b><svg width="42" height="90" viewBox="0 0 14 30"><polyline points="2,2 12,15 2,28" fill="none" stroke="#fff" stroke-width=".55" stroke-linecap="round" stroke-linejoin="round"/></svg></b><span>1/${imgs.length}</span>`;
     cell.appendChild(icon);
     const dots=document.createElement('div');
     dots.className='series-dots';
