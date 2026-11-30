@@ -1108,6 +1108,7 @@ CONFIG.forEach((item,i)=>{
     }
     if(!libres){
       const lg=grid.getBoundingClientRect().width;
+      if(lg<50){ setTimeout(appliquer,300); return; }   // page pas encore affichée : on réessaie
       libres=[...grid.children].filter(c=>{ const w=c.getBoundingClientRect().width; return w>0 && w<lg-2 && !c.querySelector('.bloc') && (c.querySelector(':scope > img') || c.querySelector('video')); });
       libres.forEach(c=>{
         const im=c.querySelector(':scope > img'); if(im){ im.loading='eager'; im.addEventListener('load',()=>{ if(grid.classList.contains('souple')) poser(c); }); }
