@@ -432,3 +432,4 @@ Sources hors dépôt, toutes dans `~/Desktop/FACES/` : `11111` (+ `_PL1`), `2222
 - 28 nov. 2026 : page IA, les deux sculptures de la série Fragment passent à droite du clip Air, sur la même ligne (Air dans son format, à gauche) ; la case de la série est masquée.
 - 28 nov. 2026 : page IA, le visage rouge (carré) comble la dernière ligne sur ordinateur et sur téléphone.
 - 28 nov. 2026 : page IA, clip Air en grand à gauche (environ deux tiers), les deux sculptures l'une sur l'autre à droite, en carré.
+- 30 nov. 2026 : page IA sur téléphone, les cases libres prennent le format de leur image (plus d'image coupée), lignes de même hauteur, grille en flex.

@@ -380,6 +380,10 @@ footer span { font-family:'Barlow',sans-serif; font-size:.6rem; letter-spacing:.
 .cell-air.avec-cote .vimeo-wrap { position:relative !important; inset:auto !important; height:auto !important; grid-column:1; grid-row:1 / 3; }
 .cell-air.avec-cote .bloc.cote { position:relative; grid-column:2; aspect-ratio:1/1; overflow:hidden; cursor:pointer; }
 .cell-air.avec-cote .voir-film { left:0 !important; }
+@media (max-width:768px){
+  .grid.souple { display:flex !important; flex-wrap:wrap; }
+  .grid.souple > .cell { flex:0 0 100%; min-width:0; }   /* cases en pleine largeur et blocs : inchangés */
+}
 @media (min-width:769px){ .grid .cell:nth-child(37) { grid-column:span 1 !important; aspect-ratio:8/9 !important; } }   /* 28 nov. 2026 (bis) : le visage rouge (carré) comble la dernière ligne, à côté du baiser */   /* 28 nov. 2026 : le visage rouge, seul en bas, en pleine largeur (pas de blanc) */
 @media (max-width:768px){
   .grid .cell.serie-masques { grid-column:1 / -1 !important; aspect-ratio:auto !important; background:transparent !important; grid-template-columns:.896fr 1fr; grid-template-rows:auto auto auto; gap:4px; }
@@ -1075,6 +1079,47 @@ CONFIG.forEach((item,i)=>{
 
   grid.appendChild(cell);
 });
+
+// 30 nov. 2026 : sur téléphone, plus aucune image coupée. Les cases « libres » (celles qui ne prennent pas toute la largeur)
+// prennent le format de leur image ou de leur vidéo ; les images d'une même ligne ont la même hauteur et la ligne remplit
+// toute la largeur (grille en flex, l'ordre des cases est gardé). Les blocs et les cases en pleine largeur ne changent pas.
+(function(){
+  const mq=window.matchMedia('(max-width:768px)');
+  const H0=105;   // hauteur visée d'une ligne : la largeur se partage ensuite selon le format de chaque image
+  function format(c){
+    const im=c.querySelector(':scope > img');
+    if(im) return im.naturalWidth&&im.naturalHeight ? im.naturalWidth/im.naturalHeight : 0;
+    const v=c.querySelector('video');
+    if(v) return v.videoWidth&&v.videoHeight ? v.videoWidth/v.videoHeight : 16/9;
+    return 0;
+  }
+  function poser(c){
+    const r=format(c)||1;
+    c.style.setProperty('flex',r+' '+r+' '+(r*H0)+'px','important');
+    c.style.setProperty('aspect-ratio',String(r),'important');
+    c.style.setProperty('width','auto','important');
+  }
+  let libres=null;
+  function appliquer(){
+    if(!mq.matches){
+      grid.classList.remove('souple');
+      [...grid.children].forEach(c=>{ c.style.removeProperty('flex'); c.style.removeProperty('aspect-ratio'); c.style.removeProperty('width'); });
+      return;
+    }
+    if(!libres){
+      const lg=grid.getBoundingClientRect().width;
+      libres=[...grid.children].filter(c=>{ const w=c.getBoundingClientRect().width; return w>0 && w<lg-2 && !c.querySelector('.bloc') && (c.querySelector(':scope > img') || c.querySelector('video')); });
+      libres.forEach(c=>{
+        const im=c.querySelector(':scope > img'); if(im){ im.loading='eager'; im.addEventListener('load',()=>{ if(grid.classList.contains('souple')) poser(c); }); }
+        const v=c.querySelector('video'); if(v){ v.addEventListener('loadedmetadata',()=>{ if(grid.classList.contains('souple')) poser(c); }); }
+      });
+    }
+    grid.classList.add('souple');
+    libres.forEach(poser);
+  }
+  requestAnimationFrame(()=>requestAnimationFrame(appliquer));
+  mq.addEventListener ? mq.addEventListener('change',()=>{ libres=null; appliquer(); }) : mq.addListener(()=>{ libres=null; appliquer(); });
+})();
 
 let lbImages=[], lbCurrent=0;
 function openLb(src, images){
