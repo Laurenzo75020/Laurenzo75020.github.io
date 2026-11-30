@@ -451,3 +451,4 @@ Sources hors dépôt, toutes dans `~/Desktop/FACES/` : `11111` (+ `_PL1`), `2222
 - 30 nov. 2026 (bis) : IA mobile, Moon n'est plus jamais seul : la série Le Réel en pleine largeur, puis le polaroïd et Moon côte à côte.
 - 30 nov. 2026 : séries IA, la grosse flèche centrale remplacée par un petit compteur discret en bas à droite (1/9).
 - 30 nov. 2026 : séries IA, compteur + flèche (1/9 ›) en bas à droite, et à la première apparition l'image glisse un peu à gauche puis revient.
+- 30 nov. 2026 : séries IA, mouvement d'appel retiré ; flèche fine et plus grande au-dessus du compteur.
