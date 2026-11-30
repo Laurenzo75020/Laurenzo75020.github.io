@@ -454,3 +454,4 @@ Sources hors dépôt, toutes dans `~/Desktop/FACES/` : `11111` (+ `_PL1`), `2222
 - 30 nov. 2026 : séries IA, mouvement d'appel retiré ; flèche fine et plus grande au-dessus du compteur.
 - 30 nov. 2026 : séries IA, flèche et compteur trois fois plus grands, trait un peu plus épais.
 - 30 nov. 2026 : séries IA, flèche et compteur trois fois plus grands, trait un peu plus épais.
+- 30 nov. 2026 : séries IA, sur téléphone flèche et compteur moitié moins grands (ils prenaient presque toute la hauteur).
