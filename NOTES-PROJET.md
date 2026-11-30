@@ -455,3 +455,4 @@ Sources hors dépôt, toutes dans `~/Desktop/FACES/` : `11111` (+ `_PL1`), `2222
 - 30 nov. 2026 : séries IA, flèche et compteur trois fois plus grands, trait un peu plus épais.
 - 30 nov. 2026 : séries IA, flèche et compteur trois fois plus grands, trait un peu plus épais.
 - 30 nov. 2026 : séries IA, sur téléphone flèche et compteur moitié moins grands (ils prenaient presque toute la hauteur).
+- 30 nov. 2026 : séries IA, flèche réduite d'un tiers en hauteur, trait un peu plus gras que le compteur.

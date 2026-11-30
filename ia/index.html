@@ -298,7 +298,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
 /* Series: caption sans titre, icône toujours visible */
 .cell .series-icon b { display:block; line-height:0; margin-bottom:12px; margin-right:2px; filter:drop-shadow(0 0 4px rgba(0,0,0,.45)); }   /* la flèche, fine et grande, au-dessus du compteur */
 .cell .series-icon { position:absolute; right:18px; bottom:18px; display:flex; flex-direction:column; align-items:flex-end; z-index:10; pointer-events:none; font-family:'Barlow',sans-serif; font-weight:600; font-size:1.86rem; letter-spacing:.12em; color:#fff; opacity:.85; text-shadow:0 0 6px rgba(0,0,0,.45); }   /* 30 nov. 2026 : plus de grosse flèche au centre ; un petit compteur discret en bas à droite indique la série */
-@media (max-width:768px){ .cell .series-icon { font-size:.93rem; right:10px; bottom:10px; } .cell .series-icon svg { width:21px; height:45px; } .cell .series-icon b { margin-bottom:6px; } }   /* sur téléphone : moitié moins grand (la série fait 174 px de haut) */
+@media (max-width:768px){ .cell .series-icon { font-size:.93rem; right:10px; bottom:10px; } .cell .series-icon svg { width:18px; height:30px; } .cell .series-icon b { margin-bottom:6px; } }   /* sur téléphone : moitié moins grand (la série fait 174 px de haut) */
 .cell .series-dots { display:none; }
 .cell .series-dots span { width:5px; height:5px; border-radius:50%; background:rgba(255,255,255,.4); transition:background .2s; }
 .cell .series-dots span.active { background:#fff; }
@@ -966,7 +966,7 @@ CONFIG.forEach((item,i)=>{
     const img=strip.querySelectorAll('img')[0];
     const icon=document.createElement('div');
     icon.className='series-icon';
-    icon.innerHTML=`<b><svg width="42" height="90" viewBox="0 0 14 30"><polyline points="2,2 12,15 2,28" fill="none" stroke="#fff" stroke-width=".55" stroke-linecap="round" stroke-linejoin="round"/></svg></b><span>1/${imgs.length}</span>`;
+    icon.innerHTML=`<b><svg width="36" height="60" viewBox="0 0 12 20"><polyline points="1.5,1.5 10.5,10 1.5,18.5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></b><span>1/${imgs.length}</span>`;
     cell.appendChild(icon);
     const dots=document.createElement('div');
     dots.className='series-dots';
