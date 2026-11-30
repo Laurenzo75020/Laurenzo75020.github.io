@@ -1135,13 +1135,34 @@ CONFIG.forEach((item,i)=>{
     if(v) return v.videoWidth&&v.videoHeight ? v.videoWidth/v.videoHeight : 16/9;
     return 0;
   }
-  function poser(c){
-    const r=format(c)||1;
-    c.style.setProperty('flex',r+' '+r+' '+(r*H0)+'px','important');
+  // 30 nov. 2026 : les lignes sont composées ici (et non plus au fil du flex) : on remplit chaque ligne comme avant, puis une
+  // image qui resterait seule sur sa ligne (Moon, par exemple) rejoint la ligne précédente au lieu de s'étaler en pleine largeur
+  const GAP=6;
+  function poser(c, base, r){
+    c.style.setProperty('flex',r+' '+r+' '+base+'px','important');
     c.style.setProperty('aspect-ratio',String(r),'important');
     c.style.setProperty('width','auto','important');
     c.style.setProperty('align-self','flex-start','important');   // garde sa hauteur, même à côté d'un film avec mention
   }
+  function ranger(){
+    if(!libres || !grid.classList.contains('souple')) return;
+    const W=grid.getBoundingClientRect().width; if(W<50) return;
+    const ordre=[...grid.children].map((c,i)=>({c,i,o:parseFloat(getComputedStyle(c).order)||0})).filter(x=>x.c.offsetParent!==null || libres.includes(x.c)).sort((a,b)=>a.o-b.o||a.i-b.i).map(x=>x.c);
+    const groupes=[]; let g=[];
+    ordre.forEach(c=>{ if(libres.includes(c)) g.push(c); else if(getComputedStyle(c).display!=='none'){ if(g.length) groupes.push(g); g=[]; } });
+    if(g.length) groupes.push(g);
+    groupes.forEach(gr=>{
+      const lignes=[]; let l=[], larg=0;
+      gr.forEach(c=>{ const r=format(c)||1, w=r*H0; if(l.length && larg+GAP+w>W){ lignes.push(l); l=[]; larg=0; } larg+=(l.length?GAP:0)+w; l.push({c,r}); });
+      if(l.length) lignes.push(l);
+      for(let k=1;k<lignes.length;k++) if(lignes[k].length===1){ lignes[k-1].push(lignes[k][0]); lignes.splice(k,1); k--; }   // jamais seule
+      lignes.forEach(li=>{ const somme=li.reduce((a,x)=>a+x.r,0), utile=W-GAP*(li.length-1);
+        li.forEach(x=>poser(x.c, Math.max(0, utile*x.r/somme-1), x.r)); });
+    });
+  }
+  let rangerPrevu=false;
+  function rangerBientot(){ if(rangerPrevu) return; rangerPrevu=true; requestAnimationFrame(()=>{ rangerPrevu=false; ranger(); }); }
+  window.addEventListener('resize',rangerBientot);
   let libres=null;
   function appliquer(){
     if(!mq.matches){
@@ -1154,12 +1175,12 @@ CONFIG.forEach((item,i)=>{
       if(lg<50){ setTimeout(appliquer,300); return; }   // page pas encore affichée : on réessaie
       libres=[...grid.children].filter(c=>{ const w=c.getBoundingClientRect().width; return w>0 && (c.classList.contains('cell-series') || c.classList.contains('libre-tel') || (w<lg-2 && !c.querySelector('.bloc') && (c.querySelector(':scope > img') || c.querySelector('video')))); });   // la série (jupe relevée) n'est plus seule en pleine largeur
       libres.forEach(c=>{
-        const im=c.querySelector(':scope > img') || (c.classList.contains('cell-series') && c.querySelector('img')); if(im){ im.loading='eager'; im.addEventListener('load',()=>{ if(grid.classList.contains('souple')) poser(c); }); }
-        const v=c.querySelector('video'); if(v){ v.addEventListener('loadedmetadata',()=>{ if(grid.classList.contains('souple')) poser(c); }); }
+        const im=c.querySelector(':scope > img') || (c.classList.contains('cell-series') && c.querySelector('img')); if(im){ im.loading='eager'; im.addEventListener('load',rangerBientot); }
+        const v=c.querySelector('video'); if(v){ v.addEventListener('loadedmetadata',rangerBientot); }
       });
     }
     grid.classList.add('souple');
-    libres.forEach(poser);
+    ranger();
   }
   requestAnimationFrame(()=>requestAnimationFrame(appliquer));
   mq.addEventListener ? mq.addEventListener('change',()=>{ libres=null; appliquer(); }) : mq.addListener(()=>{ libres=null; appliquer(); });
