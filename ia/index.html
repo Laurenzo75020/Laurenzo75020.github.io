@@ -391,6 +391,12 @@ footer span { font-family:'Barlow',sans-serif; font-size:.6rem; letter-spacing:.
   /* la mention colle au film qu'elle concerne (juste dessous), loin de l'image suivante : elle ne semble plus posée sur Human Bomb */
   .grid.souple > .cell.avec-mention .voir-film { top:calc(100% + 4px) !important; padding-top:0 !important; padding-bottom:6px !important; }
   .grid .cell.mosaique-bas { row-gap:4px !important; }
+  /* 30 nov. 2026 : la vidéo muette des bulles (Sans titre I) n'est plus seule : à sa droite, l'appareil photo et les gélules
+     l'un sur l'autre, chacun dans son format ; même hauteur que la vidéo (même principe que Air et ses deux sculptures) */
+  .grid.souple > .cell:nth-child(1) { flex:1.778 1.778 0 !important; aspect-ratio:16/9 !important; width:auto !important; }
+  .grid.souple > .cell.quatuor-mobile { flex:.841 .841 0 !important; grid-template-columns:1fr !important; gap:4px !important; }
+  .grid.souple > .cell.quatuor-mobile .q:first-child { aspect-ratio:1244/768; }
+  .grid.souple > .cell.quatuor-mobile .q:nth-child(2) { aspect-ratio:1774/1014; }
 }
 /* 30 nov. 2026 : au blanc, la vidéo seule revient au centre ; Air sans ses deux sculptures */
 .grid .cell { transition:opacity .5s ease, translate .7s ease; }
