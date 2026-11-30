@@ -385,11 +385,22 @@ footer span { font-family:'Barlow',sans-serif; font-size:.6rem; letter-spacing:.
   .grid.souple > .cell { flex:0 0 100%; min-width:0; }   /* cases en pleine largeur et blocs : inchangés */
   /* 30 nov. 2026 : espace entre les blocs réduit (36 px -> 12 px), proche de l'espace à l'intérieur du bloc aux masques (4 px) ;
      les cases avec la mention « Voir la version complète » gardent la place de la mention dessous */
-  .grid.souple { row-gap:12px !important; align-items:flex-start; }
-  .grid.souple > .cell.avec-mention { margin-bottom:22px; }
+  .grid.souple { row-gap:14px !important; align-items:flex-start; }
+  .grid.souple > .cell { margin-bottom:0 !important; }      /* 30 nov. 2026 : plus de grands blancs entre les films du haut */
+  .grid.souple > .cell.avec-mention { margin-bottom:22px !important; }
   /* la mention colle au film qu'elle concerne (juste dessous), loin de l'image suivante : elle ne semble plus posée sur Human Bomb */
   .grid.souple > .cell.avec-mention .voir-film { top:calc(100% + 4px) !important; padding-top:0 !important; padding-bottom:6px !important; }
   .grid .cell.mosaique-bas { row-gap:4px !important; }
+}
+/* 30 nov. 2026 : au blanc, la vidéo seule revient au centre ; Air sans ses deux sculptures */
+.grid .cell { transition:opacity .5s ease, translate .7s ease; }
+.cell-air.avec-cote .vimeo-wrap, .cell-air.avec-cote .bloc.cote { transition:translate .7s ease, opacity .5s ease; }
+body.calme .grid .cell.focus { translate:var(--dxc,0) 0; }
+body.calme .cell-air.avec-cote.focus .vimeo-wrap { translate:var(--dxw,0) 0; }
+body.calme .cell-air.avec-cote.focus .bloc.cote { opacity:0; }
+@media (max-width:768px){
+  .cell.pas-iso-mobile .voir-film, .cell.pas-iso-mobile .regarder { display:none !important; }
+  .grid.souple > .cell.pas-iso-mobile { margin-bottom:0 !important; }
 }
 @media (min-width:769px){ .grid .cell:nth-child(37) { grid-column:span 1 !important; aspect-ratio:8/9 !important; } }   /* 28 nov. 2026 (bis) : le visage rouge (carré) comble la dernière ligne, à côté du baiser */   /* 28 nov. 2026 : le visage rouge, seul en bas, en pleine largeur (pas de blanc) */
 @media (max-width:768px){
@@ -516,7 +527,7 @@ const CONFIG = [
   {type:'image', t:'Sans titre XII',    s:'Image IA · 2026', src:'../images/ia_pantone.jpg'},   // 28 nov. 2026 : le Pantone à la place du visage rouge (Nuit blanche), qui descend plus bas
   {type:'image', t:'Fragment',          s:'Image IA · 2025'},
   // Ligne 4 : Breaking-Up 16/9 + carré + carré
-  {type:'vimeo', t:'Breaking-Up',       s:'Film IA · 2025', vimeoId:'1189011706', duree:'0:38', preview:'../images/break_up.mov?v=2'},
+  {type:'vimeo', t:'Breaking-Up',       s:'Film IA · 2025', vimeoId:'1189011706', duree:'0:38', preview:'../images/break_up.mov?v=2', pasIsoMobile:true},
   {type:'image', t:"L'Ombre",           s:'Image IA · 2025'},
   {type:'hidden', t:'Mémoire',          s:'Image IA · 2024'},
   // Ligne 4b : Le Réel série (span2) + carré + carré
@@ -526,7 +537,7 @@ const CONFIG = [
   // Ligne 5 : carré + série Le Réel span2 + carré
   {type:'hidden', t:'Corps',            s:'Image IA · 2024'},   // image10.jpg (deux femmes aux fleurs, gants bleu et rouge), retirée le 5 novembre 2026 à sa demande ; 'hidden' garde la numérotation
   {type:'image', t:'Sans titre XV',     s:'Image IA · 2026', src:'../images/ia_polaroid2.jpg', cls:'pos-polaroid'},   // 9 nov. 2026 : le polaroïd remplace Latence (image11 n'est plus affichée)
-  {type:'vimeo', t:'Moon',              s:'Film IA · 2025', vimeoId:'1189011734', preview:'../images/USA.mov?v=2', noLink:true},
+  {type:'vimeo', t:'Moon',              s:'Film IA · 2025', vimeoId:'1189011734', preview:'../images/USA.mov?v=2', noLink:true, pasIsoMobile:true},
   {type:'vimeo', t:'Air',               s:'Film · 2018', cls:'cell-air', vimeoId:'248891650', duree:'5:45', preview:'../images/Air_previz.mov?v=3', sound:true, natif:[676,540,668], cote:['../images/__SERIEs/serie2/serie2-1.jpg','../images/__SERIEs/serie2/serie2-2.jpg']},   // 28 nov. 2026 : les deux sculptures de la série Fragment à droite du clip Air, sur la même ligne
   //   // natif : largeur, hauteur du fichier, largeur utile (8 colonnes noires à droite)
   // Ligne 7 : L'Oréal 16/9 + Human Bomb 16/9
@@ -871,7 +882,8 @@ CONFIG.forEach((item,i)=>{
   if(item.skipImage) imgIndex++;          // cette case occupe la place d'une image : la numérotation des suivantes ne bouge pas
   if(item.hero) cell.classList.add('cell-hero');
   if(item.third) cell.classList.add('cell-third');
-  if(item.noIso) cell.classList.add('no-iso');      // cette vidéo ne s'isole pas sur fond blanc
+  if(item.noIso) cell.classList.add('no-iso');
+  if(item.pasIsoMobile) cell.classList.add('pas-iso-mobile');      // téléphone : ni blanc ni « Voir la version complète »      // cette vidéo ne s'isole pas sur fond blanc
   if(item.top) cell.classList.add('cell-top');
   if(item.cls) cell.classList.add(item.cls);   // placement particulier (voir le CSS)
 
@@ -1297,6 +1309,24 @@ document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
     });
     return choix;
   }
+  // téléphone : les cases sont petites, une photo est souvent plus près du centre ; on prend la vidéo de la liste la plus
+  // proche du centre, à condition qu'elle soit entièrement à l'écran
+  function videoRegardee(){
+    const h=window.innerHeight; let choix=null, mieux=1e9;
+    grille.querySelectorAll('.cell').forEach(c=>{
+      const v=c.querySelector('video'); if(!v || c.classList.contains('no-iso') || c.classList.contains('pas-iso-mobile') || v._fige) return;
+      const r=c.getBoundingClientRect(); if(!r.height || r.top<-4 || r.bottom>h+4) return;
+      const e=Math.abs((r.top+r.bottom)/2-h/2); if(e<mieux){ mieux=e; choix=c; }
+    });
+    return choix;
+  }
+  // la vidéo seule sur le blanc vient au centre de l'écran (Air : sans les deux sculptures ; L'Oréal : décalée à gauche)
+  function centrer(c){
+    const g=grille.getBoundingClientRect(), mil=(g.left+g.right)/2, r=c.getBoundingClientRect();
+    c.style.setProperty('--dxc', Math.round(mil-(r.left+r.right)/2)+'px');
+    const w=c.classList.contains('avec-cote') && c.querySelector('.vimeo-wrap');
+    if(w){ const rw=w.getBoundingClientRect(); c.style.setProperty('--dxw', Math.round((r.left+r.right)/2-(rw.left+rw.right)/2)+'px'); }
+  }
   function calmer(){
     if(arret) return;                                    // le visiteur est sorti du mode : la mosaïque reste visible
     if(document.getElementById('lb').classList.contains('on')) { armer(); return; }
@@ -1304,7 +1334,10 @@ document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
     const haut=grille.querySelector('.cell-top');
     if(pY!==null && haut && pY < haut.getBoundingClientRect().top) return;
     grille.querySelectorAll('.cell.focus').forEach(c=>c.classList.remove('focus'));
-    const c=caseRegardee(); if(!c || !c.querySelector('video') || c.classList.contains('no-iso') || c.querySelector('video')._fige) return;      // seulement sur les vidéos, jamais sur les photos
+    const tel=window.matchMedia('(max-width:768px)').matches;
+    const c=tel ? videoRegardee() : caseRegardee();
+    if(!c || !c.querySelector('video') || c.classList.contains('no-iso') || (tel && c.classList.contains('pas-iso-mobile')) || c.querySelector('video')._fige) return;
+    centrer(c);      // seulement sur les vidéos, jamais sur les photos
     c.classList.add('focus','on'); document.body.classList.add('calme');
   }
   function armer(){ clearTimeout(minuterie); minuterie=setTimeout(calmer,DELAI); }

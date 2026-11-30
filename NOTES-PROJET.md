@@ -436,3 +436,4 @@ Sources hors dépôt, toutes dans `~/Desktop/FACES/` : `11111` (+ `_PL1`), `2222
 - 30 nov. 2026 : page IA téléphone, la série Le Réel (jupe relevée) à côté de l'image du dessus ; espace entre les blocs réduit (36 -> 12 px).
 - 30 nov. 2026 : page IA téléphone, la mention « Voir la version complète » du clip Air collée sous Air (elle semblait posée sur Human Bomb).
 - 30 nov. 2026 : teaser Faces (images/teaser2.mov) : carton THERE IS NO ALTERNATIVE retiré des 19 dernières images, remplacées par le plan d'origine sans texte (rush 2222/creation_3712574639, images 50 à 91). Ancienne version : _atelier-video/faces/teaser2_avec_carton.mov.
+- 30 nov. 2026 : page IA téléphone, écarts verticaux uniformes (14 px, 22 px sous les films à mention) ; le blanc s'applique aussi sur téléphone aux vidéos du haut + Air + L'Oréal (pas Breaking-Up ni Moon, qui perdent aussi la mention) ; au blanc, la vidéo revient au centre et Air perd ses deux sculptures.
