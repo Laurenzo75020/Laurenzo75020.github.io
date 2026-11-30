@@ -383,6 +383,11 @@ footer span { font-family:'Barlow',sans-serif; font-size:.6rem; letter-spacing:.
 @media (max-width:768px){
   .grid.souple { display:flex !important; flex-wrap:wrap; }
   .grid.souple > .cell { flex:0 0 100%; min-width:0; }   /* cases en pleine largeur et blocs : inchangés */
+  /* 30 nov. 2026 : espace entre les blocs réduit (36 px -> 12 px), proche de l'espace à l'intérieur du bloc aux masques (4 px) ;
+     les cases avec la mention « Voir la version complète » gardent la place de la mention dessous */
+  .grid.souple { row-gap:12px !important; }
+  .grid.souple > .cell.avec-mention { margin-bottom:16px; }
+  .grid .cell.mosaique-bas { row-gap:4px !important; }
 }
 @media (min-width:769px){ .grid .cell:nth-child(37) { grid-column:span 1 !important; aspect-ratio:8/9 !important; } }   /* 28 nov. 2026 (bis) : le visage rouge (carré) comble la dernière ligne, à côté du baiser */   /* 28 nov. 2026 : le visage rouge, seul en bas, en pleine largeur (pas de blanc) */
 @media (max-width:768px){
@@ -1087,7 +1092,7 @@ CONFIG.forEach((item,i)=>{
   const mq=window.matchMedia('(max-width:768px)');
   const H0=82;   // hauteur visée d'une ligne : la largeur se partage ensuite selon le format de chaque image
   function format(c){
-    const im=c.querySelector(':scope > img');
+    const im=c.querySelector(':scope > img') || (c.classList.contains('cell-series') && c.querySelector('img'));
     if(im) return im.naturalWidth&&im.naturalHeight ? im.naturalWidth/im.naturalHeight : 0;
     const v=c.querySelector('video');
     if(v) return v.videoWidth&&v.videoHeight ? v.videoWidth/v.videoHeight : 16/9;
@@ -1109,9 +1114,9 @@ CONFIG.forEach((item,i)=>{
     if(!libres){
       const lg=grid.getBoundingClientRect().width;
       if(lg<50){ setTimeout(appliquer,300); return; }   // page pas encore affichée : on réessaie
-      libres=[...grid.children].filter(c=>{ const w=c.getBoundingClientRect().width; return w>0 && w<lg-2 && !c.querySelector('.bloc') && (c.querySelector(':scope > img') || c.querySelector('video')); });
+      libres=[...grid.children].filter(c=>{ const w=c.getBoundingClientRect().width; return w>0 && (c.classList.contains('cell-series') || (w<lg-2 && !c.querySelector('.bloc') && (c.querySelector(':scope > img') || c.querySelector('video')))); });   // la série (jupe relevée) n'est plus seule en pleine largeur
       libres.forEach(c=>{
-        const im=c.querySelector(':scope > img'); if(im){ im.loading='eager'; im.addEventListener('load',()=>{ if(grid.classList.contains('souple')) poser(c); }); }
+        const im=c.querySelector(':scope > img') || (c.classList.contains('cell-series') && c.querySelector('img')); if(im){ im.loading='eager'; im.addEventListener('load',()=>{ if(grid.classList.contains('souple')) poser(c); }); }
         const v=c.querySelector('video'); if(v){ v.addEventListener('loadedmetadata',()=>{ if(grid.classList.contains('souple')) poser(c); }); }
       });
     }
