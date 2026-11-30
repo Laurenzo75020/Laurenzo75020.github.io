@@ -442,3 +442,4 @@ Sources hors dépôt, toutes dans `~/Desktop/FACES/` : `11111` (+ `_PL1`), `2222
 - 30 nov. 2026 : page IA, Breaking-Up retrouve le blanc (recentré) sur téléphone, et passe avec le son (comme les autres films).
 - 30 nov. 2026 : page IA ordinateur, Faces seul sur sa ligne ; la vidéo des bulles rejoint l'appareil photo et les gélules (trio, vidéo à gauche) ; Breaking-Up en grand sur les deux versions.
 - 30 nov. 2026 : aperçu Breaking-Up (images/break_up.mov) refait avec le début du film (0 à 17,4 s : lits, fauteuils, cuisine, canapé ; il s'arrête avant les cheveux). Film complet rangé en copie dans _atelier-video/breaking_up/Breaking_up.MP4 (original sur le Bureau), ancien aperçu : break_up_ancien_apercu.mov.
+- 30 nov. 2026 : page IA, bloc aux masques et bloc blister avec les mêmes écarts que le reste de la page (ordinateur 36/6 px, téléphone 14/6 px) ; Moon avec le son, et jamais seule sur téléphone.
