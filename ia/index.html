@@ -1085,7 +1085,7 @@ CONFIG.forEach((item,i)=>{
 // toute la largeur (grille en flex, l'ordre des cases est gardé). Les blocs et les cases en pleine largeur ne changent pas.
 (function(){
   const mq=window.matchMedia('(max-width:768px)');
-  const H0=105;   // hauteur visée d'une ligne : la largeur se partage ensuite selon le format de chaque image
+  const H0=82;   // hauteur visée d'une ligne : la largeur se partage ensuite selon le format de chaque image
   function format(c){
     const im=c.querySelector(':scope > img');
     if(im) return im.naturalWidth&&im.naturalHeight ? im.naturalWidth/im.naturalHeight : 0;
