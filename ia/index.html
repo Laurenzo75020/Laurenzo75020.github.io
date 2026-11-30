@@ -694,7 +694,8 @@ function lazyVideo(vid){
 // On tente toujours le son d'office ; si le navigateur le refuse, il s'active au premier clic, appui ou touche sur la page.
 const sonores=[];
 let aDefile=false, aTouche=false;
-['wheel','touchmove'].forEach(ev=>window.addEventListener(ev,()=>{ aDefile=true; aTouche=true; },{passive:true}));
+let tGeste=0;      // 30 nov. 2026 : heure du dernier geste du visiteur (molette, doigt qui glisse)
+['wheel','touchmove'].forEach(ev=>window.addEventListener(ev,()=>{ aDefile=true; aTouche=true; tGeste=performance.now(); },{passive:true}));
 // Sur mobile, à la fin du premier passage d'une vidéo sonore, la page glisse doucement vers la suivante
 // (tant que le visiteur n'a pas pris la main : on touche peu l'écran sur un téléphone).
 // Défilement fait à la main (départ et arrivée en douceur), identique sur tous les navigateurs
@@ -708,17 +709,25 @@ function glisserJusqua(vers, duree, fin){
 }
 const SUR_TEL=()=>window.matchMedia('(max-width:768px)').matches;
 function glisserVersSuivante(o){
-  if(aTouche || window.__enSommeil || document.getElementById('lb').classList.contains('on')) return;
-  const y0=o.cell.getBoundingClientRect().top;
+  // 30 nov. 2026 : la page glisse à la fin de chaque film, même si le visiteur a déjà fait défiler la page (avant : jamais
+  // après son premier geste, d'où un glissement « pas à chaque fois ») ; on s'abstient seulement s'il vient de bouger
+  if(performance.now()-tGeste<1500 || window.__enSommeil || document.getElementById('lb').classList.contains('on')) return;
+  // le film doit encore être celui qu'on regarde (au centre de l'écran)
+  const rc=o.cell.getBoundingClientRect(), vh=window.innerHeight;
+  if(Math.abs((rc.top+rc.bottom)/2-vh/2) > vh/4) return;
+  const y0=rc.top;
   const suivante=sonores.filter(x=>x!==o && x.cell.getBoundingClientRect().top>y0+10).sort((a,b)=>a.cell.getBoundingClientRect().top-b.cell.getBoundingClientRect().top)[0];
-  if(!suivante) return;
-  const r=suivante.cell.getBoundingClientRect(), vh=window.innerHeight;
   aDefile=true; window.__glisse=true;      // le calage d'arrivée ne doit plus ramener la page sur la première vidéo
-  if(window.__focusSur) window.__focusSur(suivante.cell.closest('.cell'));
+  let vers;
+  if(suivante){
+    const r=suivante.cell.getBoundingClientRect();
+    if(window.__focusSur) window.__focusSur(suivante.cell.closest('.cell'));
+    vers=Math.max(0,r.top+window.scrollY-(vh-r.height)/2);
+  } else vers=window.scrollY+vh*0.6;      // plus de film dessous : une poussée vers le bas, vers la suite de la page
   // glissement fait à la main (1,2 s, départ et arrivée en douceur) : identique sur tous les navigateurs
-  const de=window.scrollY, vers=Math.max(0,r.top+de-(vh-r.height)/2), t0=performance.now(), duree=1200;
+  const de=window.scrollY, t0=performance.now(), duree=1200;
   (function pas(t){
-    if(aTouche) return;
+    if(tGeste>t0) return;      // le visiteur reprend la main pendant le glissement
     const u=Math.min(1,(t-t0)/duree), e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
     window.scrollTo(0,de+(vers-de)*e);
     if(u<1) requestAnimationFrame(pas); else mesurer();
