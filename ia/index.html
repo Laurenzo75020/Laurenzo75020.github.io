@@ -416,6 +416,9 @@ body.calme .cell-air.avec-cote.focus .bloc.cote { opacity:0; }
 }
 /* 30 nov. 2026 : Breaking-Up en grand, seul sur sa ligne, sur ordinateur et sur téléphone */
 .grid .cell.bu-grand { grid-column:1 / -1 !important; aspect-ratio:16/9 !important; }
+/* 30 nov. 2026 (ordinateur) : la série Le Réel (images carrées) et la femme aux cheveux (presque carrée) passent en case presque carrée,
+   au lieu d'être recadrées en 16:9 ; cela comble aussi le blanc de deux cases laissé en bas de page par Breaking-Up en grand */
+@media (min-width:769px){ .grid .cell:nth-child(14), .grid .cell:nth-child(20) { grid-column:span 1 !important; aspect-ratio:8/9 !important; } }
 @media (min-width:769px){ .grid .cell.bu-grand { width:min(100%, calc(80vh * 16 / 9)); justify-self:center; } }
 @media (min-width:769px){ .grid .cell:nth-child(37) { grid-column:span 1 !important; aspect-ratio:8/9 !important; } }   /* 28 nov. 2026 (bis) : le visage rouge (carré) comble la dernière ligne, à côté du baiser */   /* 28 nov. 2026 : le visage rouge, seul en bas, en pleine largeur (pas de blanc) */
 @media (max-width:768px){
