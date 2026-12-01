@@ -458,3 +458,4 @@ Sources hors dépôt, toutes dans `~/Desktop/FACES/` : `11111` (+ `_PL1`), `2222
 - 30 nov. 2026 : séries IA, flèche réduite d'un tiers en hauteur, trait un peu plus gras que le compteur.
 - 30 nov. 2026 : IA, Moon au clic s'agrandit au centre, seul sur le blanc (les deux versions) ; L'Oréal de nouveau seul en pleine largeur sur téléphone (il s'isole comme Air).
 - 1er déc. 2026 : Macro, nouvelle image (forme orange et verte en U, macro_57) en ligne 1 à droite des deux ciels.
+- 1er déc. 2026 : Bombek, la femme à la tête de gélules remplacée par la version recadrée par Laurent (serie_27b.jpg, 1327x857).
