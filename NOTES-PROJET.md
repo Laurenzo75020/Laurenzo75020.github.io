@@ -464,3 +464,4 @@ Sources hors dépôt, toutes dans `~/Desktop/FACES/` : `11111` (+ `_PL1`), `2222
 - 11 déc. 2026 : lien « Bismillah » ajouté dans les menus de toutes les pages, juste après Photo.
 - 11 déc. 2026 : Bismillah, 23 photos retirées (003 004 008 010 020 026 037 038 039 040 042 043 044 055 059 060 066 068 069 070 071 072 074) ; 135 restent.
 - 11 déc. 2026 : Bismillah, 26 photos de plus retirées (087 088 090 094 096 102 104 105 109 110 115 120 123 125 129 131 132 134 135 136 137 141 147 150 151 155) ; 109 restent.
+- 11 déc. 2026 : Bismillah, 24 photos de plus retirées (023 078 080 081 083 084 085 089 100 107 111 113 116 118 119 121 128 139 142 143 144 146 149 153) ; 85 restent.
