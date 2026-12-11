@@ -462,3 +462,4 @@ Sources hors dépôt, toutes dans `~/Desktop/FACES/` : `11111` (+ `_PL1`), `2222
 - 1er déc. 2026 : Macro, la forme en U (57) et le sac rouge (23) inversés : 23 en ligne 1, 57 au-dessus de la route en ligne 2.
 - 11 déc. 2026 : nouvelle page catalogue /bismillah/ (« Bismillah c'est les ténèbres ») : 158 photos du dossier SITE du Bureau, cadre blanc retiré, vignettes 640 px + grandes 2000 px ; fiches dans bismillah/catalogue.js ; correspondance réf → fichier dans bismillah/_correspondance.txt. Pas encore dans les menus.
 - 11 déc. 2026 : lien « Bismillah » ajouté dans les menus de toutes les pages, juste après Photo.
+- 11 déc. 2026 : Bismillah, 23 photos retirées (003 004 008 010 020 026 037 038 039 040 042 043 044 055 059 060 066 068 069 070 071 072 074) ; 135 restent.
