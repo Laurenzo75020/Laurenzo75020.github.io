@@ -18,7 +18,7 @@ const PHOTOS = [
   {"ref": "019", "titre": "Feu rouge", "lieu": "Paris", "date": "17 octobre 2026", "l": 1329, "h": 2000},
   {"ref": "021", "titre": "Les cartons", "lieu": "Paris", "date": "17 octobre 2026", "l": 1329, "h": 2000},
   {"ref": "022", "titre": "Nous sommes la Terre", "lieu": "Paris", "date": "17 octobre 2026", "l": 1329, "h": 2000},
-  {"ref": "025", "titre": "Silhouettes", "lieu": "Paris", "date": "17 octobre 2026", "l": 1329, "h": 2000},
+  {"ref": "025", "titre": "Silhouettes", "lieu": "Paris", "date": "17 octobre 2026", "l": 1333, "h": 2000, "v": 2},
   {"ref": "027", "titre": "Deux visages", "lieu": "Paris", "date": "17 octobre 2026", "l": 1329, "h": 2000},
   {"ref": "028", "titre": "Mains levées", "lieu": "Paris", "date": "17 octobre 2026", "l": 1329, "h": 2000},
   {"ref": "029", "titre": "République", "lieu": "Paris", "date": "17 octobre 2026", "l": 1329, "h": 2000},

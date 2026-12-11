@@ -470,3 +470,4 @@ Sources hors dépôt, toutes dans `~/Desktop/FACES/` : `11111` (+ `_PL1`), `2222
 - 11 déc. 2026 : Bismillah 017 remplacée par la nouvelle version de Laurent (IMG_2942 copie 3).
 - 11 déc. 2026 : Bismillah, 011 et 012 retirées ; 74 restent.
 - 11 déc. 2026 : Bismillah, 012 remise (seule la 011 devait partir) ; 75 photos.
+- 11 déc. 2026 : Bismillah 025 remplacée par la nouvelle version (IMG_2994b copie, Bureau).
