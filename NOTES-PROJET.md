@@ -460,3 +460,4 @@ Sources hors dépôt, toutes dans `~/Desktop/FACES/` : `11111` (+ `_PL1`), `2222
 - 1er déc. 2026 : Macro, nouvelle image (forme orange et verte en U, macro_57) en ligne 1 à droite des deux ciels.
 - 1er déc. 2026 : Bombek, la femme à la tête de gélules remplacée par la version recadrée par Laurent (serie_27b.jpg, 1327x857).
 - 1er déc. 2026 : Macro, la forme en U (57) et le sac rouge (23) inversés : 23 en ligne 1, 57 au-dessus de la route en ligne 2.
+- 11 déc. 2026 : nouvelle page catalogue /bismillah/ (« Bismillah c'est les ténèbres ») : 158 photos du dossier SITE du Bureau, cadre blanc retiré, vignettes 640 px + grandes 2000 px ; fiches dans bismillah/catalogue.js ; correspondance réf → fichier dans bismillah/_correspondance.txt. Pas encore dans les menus.

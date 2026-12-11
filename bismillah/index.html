@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laurent Bourdoiseau — Bismillah c'est les ténèbres</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{ --bg:#ffffff; --ink:#0a0a0a; --grey:#888; --line:rgba(0,0,0,0.12); --gap:40px; }
+    *{ margin:0; padding:0; box-sizing:border-box; }
+    body{ background:var(--bg); color:var(--ink); font-family:'Barlow', sans-serif; }
+    .menu{ position:fixed; top:calc(1.4rem + env(safe-area-inset-top)); right:calc(2rem + env(safe-area-inset-right)); z-index:200; display:flex; flex-wrap:wrap; justify-content:flex-end; gap:.5rem; font-weight:600; font-size:.85rem; letter-spacing:.1em; text-transform:uppercase; }
+    .menu a{ color:var(--ink); text-decoration:none; opacity:.9; background:rgba(255,255,255,.95); padding:.35rem .7rem; box-shadow:0 1px 4px rgba(0,0,0,.12); }
+    .menu a:hover{ opacity:1; }
+
+    /* en-tête du catalogue */
+    .tete{ padding:calc(9rem + env(safe-area-inset-top)) 2rem 3.5rem; max-width:60rem; }
+    .tete h1{ font-weight:600; font-size:clamp(1.6rem, 3.4vw, 2.6rem); letter-spacing:.06em; text-transform:uppercase; line-height:1.1; }
+    .tete p{ margin-top:1rem; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:var(--grey); }
+
+    /* catalogue : une grille régulière, chaque photo entière avec sa référence et sa légende dessous */
+    .catalogue{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:3.2rem var(--gap); padding:0 2rem 6rem; }
+    .fiche{ cursor:zoom-in; }
+    .fiche .cadre{ aspect-ratio:2/3; display:flex; align-items:flex-end; background:var(--bg); }
+    .fiche img{ display:block; width:100%; height:auto; max-height:100%; object-fit:contain; }
+    .fiche .leg{ margin-top:.8rem; padding-top:.6rem; border-top:1px solid var(--line); display:flex; gap:.9rem; align-items:baseline; }
+    .fiche .ref{ font-weight:600; font-size:.8rem; letter-spacing:.12em; font-variant-numeric:tabular-nums; }
+    .fiche .titre{ font-size:.92rem; }
+    .fiche .info{ margin-top:.25rem; padding-left:calc(3ch + .9rem); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--grey); }
+
+    .bas{ display:flex; flex-wrap:wrap; justify-content:flex-end; gap:.6rem; padding:0 2rem 3rem; font-weight:600; font-size:.85rem; letter-spacing:.1em; text-transform:uppercase; }
+    .bas a{ color:var(--ink); text-decoration:none; background:rgba(255,255,255,.95); padding:.35rem .7rem; box-shadow:0 1px 4px rgba(0,0,0,.12); }
+    footer{ padding:1.5rem 2rem 2.5rem; font-size:.65rem; letter-spacing:.1em; text-transform:uppercase; color:var(--grey); }
+
+    /* visionneuse : la photo en grand et sa fiche complète */
+    .vue{ position:fixed; inset:0; z-index:500; background:#fff; display:none; }
+    .vue.open{ display:grid; grid-template-columns:minmax(0,1fr) 20rem; }
+    .vue .photo{ display:flex; align-items:center; justify-content:center; padding:4vh 3vw; min-height:0; }
+    .vue .photo img{ max-width:100%; max-height:92vh; display:block; -webkit-user-drag:none; user-select:none; }
+    .vue .texte{ align-self:end; padding:0 2.5rem 3rem 1rem; }
+    .vue .texte .ref{ font-weight:600; font-size:2.4rem; letter-spacing:.06em; font-variant-numeric:tabular-nums; }
+    .vue .texte .titre{ font-size:1.15rem; margin:.4rem 0 1.4rem; }
+    .vue dl{ font-size:.78rem; letter-spacing:.06em; line-height:1.5; }
+    .vue dt{ text-transform:uppercase; color:var(--grey); font-size:.66rem; letter-spacing:.14em; margin-top:.8rem; }
+    .vue dd a{ color:var(--ink); }
+    .vue button{ position:absolute; background:rgba(255,255,255,.9); border:0; font-family:inherit; font-weight:600; letter-spacing:.12em; text-transform:uppercase; font-size:.8rem; color:var(--ink); cursor:pointer; padding:.6rem .8rem; }
+    .vue .fermer{ top:calc(1.2rem + env(safe-area-inset-top)); right:1.5rem; }
+    .vue .prec, .vue .suiv{ top:50%; transform:translateY(-50%); font-size:1.6rem; font-weight:400; padding:1rem; }
+    .vue .prec{ left:.5rem; } .vue .suiv{ right:20.5rem; }
+
+    @media (max-width:1100px){ .catalogue{ grid-template-columns:repeat(3, minmax(0,1fr)); } }
+    @media (max-width:768px){
+      :root{ --gap:14px; }
+      .menu{ position:static; padding:calc(1.2rem + env(safe-area-inset-top)) calc(1.5rem + env(safe-area-inset-right)) 0 1rem; }
+      .tete{ padding:2.4rem 1rem 2rem; }
+      .catalogue{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:2rem var(--gap); padding:0 1rem 4rem; }
+      .fiche .leg{ gap:.6rem; }
+      .fiche .titre{ font-size:.82rem; }
+      .fiche .info{ padding-left:0; font-size:.62rem; }
+      .bas{ padding:0 1rem 2rem; }
+      footer{ padding:1rem 1rem 2rem; }
+      .vue.open{ display:flex; flex-direction:column; overflow-y:auto; }
+      .vue .photo{ padding:4.2rem 1rem 1rem; }
+      .vue .photo img{ max-height:72vh; }
+      .vue .texte{ align-self:stretch; padding:0 1rem 2.5rem; }
+      .vue .texte .ref{ font-size:1.8rem; }
+      .vue .prec, .vue .suiv{ display:none; }   /* sur téléphone : glisser le doigt */
+    }
+  </style>
+  <script src="../lang.js?v=2"></script>
+</head>
+<body>
+  <div class="menu">
+    <a href="../index.html?accueil" data-en="← Home">← Accueil</a>
+    <a href="../photos/">Photo</a>
+    <a href="../portfolio/">Portfolio</a>
+    <a href="../ia/" data-en="AI">IA</a>
+    <a href="../serie/" data-en="Bombek">Bombek</a>
+    <a href="../macro/" data-en="Macro">Macro</a>
+    <a href="../sante-mentale/" data-en="Mental health">Santé mentale</a>
+    <a href="../phallocracy/">Phallocracy</a>
+  </div>
+
+  <header class="tete">
+    <h1>Bismillah c'est les ténèbres</h1>
+    <p id="sous-titre"></p>
+  </header>
+
+  <main class="catalogue" id="catalogue" aria-label="Catalogue"></main>
+
+  <div class="bas">
+    <a href="../index.html?accueil" data-en="← Home">← Accueil</a>
+    <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" data-en="↑ Top">↑ Haut de page</a>
+  </div>
+  <footer>© 2026 Laurent Bourdoiseau</footer>
+
+  <div class="vue" id="vue" role="dialog" aria-modal="true">
+    <div class="photo"><img id="vueImg" alt=""></div>
+    <div class="texte" id="vueTexte"></div>
+    <button class="fermer" id="fermer" data-en="Close ×">Fermer ×</button>
+    <button class="prec" id="prec" aria-label="Précédente">‹</button>
+    <button class="suiv" id="suiv" aria-label="Suivante">›</button>
+  </div>
+
+  <script src="catalogue.js?v=1"></script>
+  <script>
+    const cat=document.getElementById('catalogue'), vue=document.getElementById('vue'), vueImg=document.getElementById('vueImg'), vueTexte=document.getElementById('vueTexte');
+    const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    document.getElementById('sous-titre').textContent=`Paris, octobre – novembre 2026 · ${PHOTOS.length} photographies · ${COMMUN.tirage}`;
+
+    PHOTOS.forEach((p,i)=>{
+      const f=document.createElement('figure'); f.className='fiche';
+      f.innerHTML=`<div class="cadre"><img src="vignettes/${p.ref}.jpg" width="${p.l}" height="${p.h}" alt="${esc(p.titre)}" loading="lazy"></div>
+        <figcaption><div class="leg"><span class="ref">${p.ref}</span><span class="titre">${esc(p.titre)}</span></div>
+        <div class="info">${esc([p.lieu,p.date].filter(Boolean).join(', '))}</div></figcaption>`;
+      f.addEventListener('click',()=>ouvrir(i));
+      cat.appendChild(f);
+    });
+
+    let cur=0;
+    function montrer(i){
+      cur=(i+PHOTOS.length)%PHOTOS.length; const p=PHOTOS[cur];
+      vueImg.src=`images/${p.ref}.jpg`; vueImg.alt=p.titre;
+      const lignes=[['Lieu, date',[p.lieu,p.date].filter(Boolean).join(', ')],['Format',p.format||COMMUN.format],['Papier',p.papier||COMMUN.papier],['Tirage',p.tirage||COMMUN.tirage],
+        ['Prix',`<a href="mailto:lbourdoiseau@gmail.com?subject=${encodeURIComponent('Bismillah c\'est les ténèbres — réf. '+p.ref)}">${esc(COMMUN.prix)}</a>`]];
+      vueTexte.innerHTML=`<div class="ref">${p.ref}</div><div class="titre">${esc(p.titre)}</div><dl>`+
+        lignes.filter(([,v])=>v).map(([k,v])=>`<dt>${k}</dt><dd>${k==='Prix'?v:esc(v)}</dd>`).join('')+`</dl>`;
+      const n=PHOTOS[(cur+1)%PHOTOS.length]; new Image().src=`images/${n.ref}.jpg`;   // la suivante se charge d'avance
+    }
+    function ouvrir(i){ montrer(i); vue.classList.add('open'); document.body.style.overflow='hidden'; }
+    function fermer(){ vue.classList.remove('open'); document.body.style.overflow=''; const f=cat.children[cur]; if(f) f.scrollIntoView({block:'center'}); }
+    document.getElementById('fermer').onclick=fermer;
+    document.getElementById('prec').onclick=()=>montrer(cur-1);
+    document.getElementById('suiv').onclick=()=>montrer(cur+1);
+    vueImg.addEventListener('click',()=>montrer(cur+1));
+    document.addEventListener('keydown',e=>{ if(!vue.classList.contains('open')) return;
+      if(e.key==='Escape') fermer(); else if(e.key==='ArrowRight') montrer(cur+1); else if(e.key==='ArrowLeft') montrer(cur-1); });
+    let x0=null, y0=null;
+    vue.addEventListener('touchstart',e=>{ x0=e.touches[0].clientX; y0=e.touches[0].clientY; },{passive:true});
+    vue.addEventListener('touchend',e=>{ if(x0===null) return; const dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null;
+      if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)) montrer(cur+(dx<0?1:-1)); },{passive:true});
+  </script>
+  <script src="/image-protection.js"></script>
+</body>
+</html>
