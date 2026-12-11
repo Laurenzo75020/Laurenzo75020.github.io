@@ -105,7 +105,7 @@
     <button class="suiv" id="suiv" aria-label="Suivante">›</button>
   </div>
 
-  <script src="catalogue.js?v=5"></script>
+  <script src="catalogue.js?v=6"></script>
   <script>
     const cat=document.getElementById('catalogue'), vue=document.getElementById('vue'), vueImg=document.getElementById('vueImg'), vueTexte=document.getElementById('vueTexte');
     const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -113,7 +113,7 @@
 
     PHOTOS.forEach((p,i)=>{
       const f=document.createElement('figure'); f.className='fiche';
-      f.innerHTML=`<div class="cadre"><img src="vignettes/${p.ref}.jpg" width="${p.l}" height="${p.h}" alt="${esc(p.titre)}" loading="lazy"></div>
+      f.innerHTML=`<div class="cadre"><img src="vignettes/${p.ref}.jpg${p.v?'?v='+p.v:''}" width="${p.l}" height="${p.h}" alt="${esc(p.titre)}" loading="lazy"></div>
         <figcaption><div class="leg"><span class="ref">${p.ref}</span><span class="titre">${esc(p.titre)}</span></div>
         <div class="info">${esc([p.lieu,p.date].filter(Boolean).join(', '))}</div></figcaption>`;
       f.addEventListener('click',()=>ouvrir(i));
@@ -123,12 +123,12 @@
     let cur=0;
     function montrer(i){
       cur=(i+PHOTOS.length)%PHOTOS.length; const p=PHOTOS[cur];
-      vueImg.src=`images/${p.ref}.jpg`; vueImg.alt=p.titre;
+      vueImg.src=`images/${p.ref}.jpg${p.v?'?v='+p.v:''}`; vueImg.alt=p.titre;
       const lignes=[['Lieu, date',[p.lieu,p.date].filter(Boolean).join(', ')],['Format',p.format||COMMUN.format],['Papier',p.papier||COMMUN.papier],['Tirage',p.tirage||COMMUN.tirage],
         ['Prix',`<a href="mailto:lbourdoiseau@gmail.com?subject=${encodeURIComponent('Bismillah c\'est les ténèbres — réf. '+p.ref)}">${esc(COMMUN.prix)}</a>`]];
       vueTexte.innerHTML=`<div class="ref">${p.ref}</div><div class="titre">${esc(p.titre)}</div><dl>`+
         lignes.filter(([,v])=>v).map(([k,v])=>`<dt>${k}</dt><dd>${k==='Prix'?v:esc(v)}</dd>`).join('')+`</dl>`;
-      const n=PHOTOS[(cur+1)%PHOTOS.length]; new Image().src=`images/${n.ref}.jpg`;   // la suivante se charge d'avance
+      const n=PHOTOS[(cur+1)%PHOTOS.length]; new Image().src=`images/${n.ref}.jpg${n.v?'?v='+n.v:''}`;   // la suivante se charge d'avance
     }
     function ouvrir(i){ montrer(i); vue.classList.add('open'); document.body.style.overflow='hidden'; }
     function fermer(){ vue.classList.remove('open'); document.body.style.overflow=''; const f=cat.children[cur]; if(f) f.scrollIntoView({block:'center'}); }

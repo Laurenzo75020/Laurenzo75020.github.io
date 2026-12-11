@@ -467,3 +467,4 @@ Sources hors dépôt, toutes dans `~/Desktop/FACES/` : `11111` (+ `_PL1`), `2222
 - 11 déc. 2026 : Bismillah, 24 photos de plus retirées (023 078 080 081 083 084 085 089 100 107 111 113 116 118 119 121 128 139 142 143 144 146 149 153) ; 85 restent.
 - 11 déc. 2026 : Bismillah, 9 photos de plus retirées (018 024 056 067 075 095 099 130 145) ; 76 restent.
 - 11 déc. 2026 : accueil, les onglets du menu passent en bas à droite (ordinateur et téléphone).
+- 11 déc. 2026 : Bismillah 017 remplacée par la nouvelle version de Laurent (IMG_2942 copie 3).
