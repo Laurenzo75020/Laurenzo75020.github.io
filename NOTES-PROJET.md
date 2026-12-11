@@ -471,3 +471,4 @@ Sources hors dépôt, toutes dans `~/Desktop/FACES/` : `11111` (+ `_PL1`), `2222
 - 11 déc. 2026 : Bismillah, 011 et 012 retirées ; 74 restent.
 - 11 déc. 2026 : Bismillah, 012 remise (seule la 011 devait partir) ; 75 photos.
 - 11 déc. 2026 : Bismillah 025 remplacée par la nouvelle version (IMG_2994b copie, Bureau).
+- 11 déc. 2026 : page Photo, 03.jpg = l'homme au chien (tour Saint-Jacques), cadre retiré, 300 Ko ; l'ancienne 03 (main sur la vitre) rangée dans _archives/photo/03_main_vitre.jpg en attendant une place.
