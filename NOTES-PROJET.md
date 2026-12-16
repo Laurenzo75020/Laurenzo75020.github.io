@@ -472,3 +472,4 @@ Sources hors dépôt, toutes dans `~/Desktop/FACES/` : `11111` (+ `_PL1`), `2222
 - 11 déc. 2026 : Bismillah, 012 remise (seule la 011 devait partir) ; 75 photos.
 - 11 déc. 2026 : Bismillah 025 remplacée par la nouvelle version (IMG_2994b copie, Bureau).
 - 11 déc. 2026 : page Photo, 03.jpg = l'homme au chien (tour Saint-Jacques), cadre retiré, 300 Ko ; l'ancienne 03 (main sur la vitre) rangée dans _archives/photo/03_main_vitre.jpg en attendant une place.
+- 16 déc. 2026 : IA, la 2e vidéo (ia_film_2026.mov) réencodée en 720p yuv420p standard (elle était en 1080p yuvj420p plage complète, écran noir sur iPhone) ; original gardé dans _atelier-video/ia_film_2026/.
